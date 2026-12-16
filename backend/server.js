@@ -11,7 +11,7 @@ app.use(cors());
 app.use(express.json());
 
 // Connect Database
-connectDB();
+// connectDB();
 
 // Test Route
 app.get("/", (req, res) => {
