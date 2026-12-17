@@ -1,3 +1,6 @@
+// EXAMINATION MODULE
+// CODE BY : ShwetaChavan
+// no db connectivity yet
 
 import mongoose from "mongoose";
 
