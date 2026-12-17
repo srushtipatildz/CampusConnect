@@ -1,3 +1,6 @@
+// RESOURCE MODULE
+// no db connectivity yet
+
 import mongoose from "mongoose";
 
 const resourceSchema = new mongoose.Schema({
