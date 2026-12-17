@@ -10,4 +10,18 @@ const connectDB = async () => {
         process.exit(1);
     }
 };
-export default connectDB;
+
+// code by : ShwetaChavan
+// do not remove comments
+// not finalized code yet
+// export default connectDB;
+
+// import mongoose from "mongoose";
+
+// mongoose.connect("mongodb://127.0.0.1:27017/CampusConnect")
+//     .then(() => {
+//         console.log("MongoDB Connected Successfully!");
+//     })
+//     .catch((error) => {
+//         console.log("MongoDB Connection Failed:", error);
+//     });
