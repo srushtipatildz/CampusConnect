@@ -1,3 +1,6 @@
+// USER MODULE
+// no db connectivity yet
+
 import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema({
