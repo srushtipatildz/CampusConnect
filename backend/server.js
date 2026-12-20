@@ -10,7 +10,7 @@ const app = express();
 
 //All Import Statements:
 import authRoutes from "./routes/authRoutes.js";
-
+import resourceRoutes from "./routes/resourceRoutes.js";
 
 // Middleware
 app.use(cors());
@@ -27,6 +27,7 @@ app.get("/", (req, res) => {
 
 // Routes
 app.use("/api/auth", authRoutes);
+app.use("/api/resources", resourceRoutes);
 
 // Server
 const PORT = process.env.PORT || 5000;
