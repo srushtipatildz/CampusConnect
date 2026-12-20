@@ -25,7 +25,7 @@ const createTestUsers = async () => {
             { upsert: true, new: true, runValidators: true }
         );
 
-        console.log("✅ Test Teacher Created Successfully!");
+        console.log("Test Teacher Created Successfully!");
 
     } catch (error) {
         console.log("Error:", error.message);

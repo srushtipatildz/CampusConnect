@@ -20,8 +20,6 @@ export const uploadResource = async (req, res) => {
             uploadedBy: req.user.userId
         });
 
-        console.log("✅ Resource Uploaded:", resource.title);
-
         return res.status(201).json({
             message: "Resource uploaded successfully",
             resource
@@ -33,8 +31,6 @@ export const uploadResource = async (req, res) => {
         });
     }
 };
-
-// Get All Resources
 // Get All Resources with Filters
 export const getAllResources = async (req, res) => {
     try {

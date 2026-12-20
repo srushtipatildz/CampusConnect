@@ -11,7 +11,8 @@ const app = express();
 //All Import Statements:
 import authRoutes from "./routes/authRoutes.js";
 import resourceRoutes from "./routes/resourceRoutes.js";
-
+import announcementRoutes from "./routes/announcementRoutes.js";
+import examinationRoutes from "./routes/examinationRoutes.js";
 // Middleware
 app.use(cors());
 app.use(express.json());
@@ -26,8 +27,12 @@ app.get("/", (req, res) => {
 });
 
 // Routes
+app.use("/uploads", express.static("uploads"));
 app.use("/api/auth", authRoutes);
 app.use("/api/resources", resourceRoutes);
+app.use("/api/announcements", announcementRoutes);
+app.use("/api/examinations", examinationRoutes);
+
 
 // Server
 const PORT = process.env.PORT || 5000;

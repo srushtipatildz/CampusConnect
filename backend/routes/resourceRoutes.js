@@ -8,10 +8,12 @@ router.post(
     "/",
     protect,
     authorizeRoles("Teacher", "Admin"),
+    // upload.single("file"),
     uploadResource
 );
 router.get("/", protect, getAllResources);
 router.get("/:id", protect, getResourceById);
 router.delete("/:id", protect, deleteResource);
 router.put("/:id", protect, updateResource);
+import upload from "../middleware/uploadMiddleware.js";
 export default router;
