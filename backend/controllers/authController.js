@@ -7,6 +7,7 @@ import jwt from "jsonwebtoken";
 // REGISTER USER
 export const registerUser = async (req, res) => {
     try {
+        console.log("Request Body:", req.body);
         const { name, email, password, department, batch, division } = req.body;
 
         // Check required fields
@@ -22,8 +23,10 @@ export const registerUser = async (req, res) => {
         });
 
         if (existingUser) {
+            console.log("User already exists")
             return res.status(400).json({
                 message: "User already exists"
+               
             });
         }
 
@@ -62,6 +65,7 @@ export const registerUser = async (req, res) => {
 // LOGIN USER
 export const loginUser = async (req, res) => {
     try {
+        console.log("Request Body:", req.body);
         const { email, password } = req.body;
 
         if (!email || !password) {
@@ -76,6 +80,7 @@ export const loginUser = async (req, res) => {
         });
 
         if (!user) {
+            console.log("Invalid email or password")
             return res.status(401).json({
                 message: "Invalid email or password"
             });
@@ -116,6 +121,28 @@ export const loginUser = async (req, res) => {
                 email: user.email,
                 role: user.role
             }
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            message: error.message
+        });
+    }
+};
+// Get Profile
+export const getProfile = async (req, res) => {
+    try {
+        const user = await User.findById(req.user.userId).select("-password");
+
+        if (!user) {
+            return res.status(404).json({
+                message: "User not found"
+            });
+        }
+
+        return res.status(200).json({
+            message: "Profile fetched successfully",
+            user
         });
 
     } catch (error) {
