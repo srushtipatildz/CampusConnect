@@ -6,17 +6,25 @@ dotenv.config();
 
 const app = express();
 
+
+//All Import Statements:
+import authRoutes from "./routes/authRoutes.js";
+
+
 // Middleware
 app.use(cors());
 app.use(express.json());
 
 // Connect Database
-// connectDB();
+connectDB();
 
 // Test Route
 app.get("/", (req, res) => {
     res.send("Campus Connect API is running!");
 });
+
+// Routes
+app.use("/api/auth", authRoutes);
 
 // Server
 const PORT = process.env.PORT || 5000;
