@@ -13,6 +13,13 @@ import authRoutes from "./routes/authRoutes.js";
 import resourceRoutes from "./routes/resourceRoutes.js";
 import announcementRoutes from "./routes/announcementRoutes.js";
 import examinationRoutes from "./routes/examinationRoutes.js";
+import activityRoutes from "./routes/activityRoutes.js";
+import eventRoutes from "./routes/eventRoutes.js";
+import notificationRoutes from "./routes/notificationRoutes.js";
+import placementRoutes from "./routes/placementRoutes.js";
+import scholarshipRoutes from "./routes/scholarshipRoutes.js";
+
+
 // Middleware
 app.use(cors({
     origin: "http://localhost:5173",
@@ -35,6 +42,12 @@ app.use("/api/auth", authRoutes);
 app.use("/api/resources", resourceRoutes);
 app.use("/api/announcements", announcementRoutes);
 app.use("/api/examinations", examinationRoutes);
+app.use("/api/activities", activityRoutes);
+app.use("/api/events", eventRoutes);
+app.use("/api/notifications", notificationRoutes);
+app.use("/api/placements", placementRoutes);
+app.use("/api/scholarships", scholarshipRoutes);
+
 
 
 // Server
