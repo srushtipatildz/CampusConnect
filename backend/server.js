@@ -21,7 +21,10 @@ import scholarshipRoutes from "./routes/scholarshipRoutes.js";
 
 
 // Middleware
-app.use(cors());
+app.use(cors({
+    origin: "http://localhost:5173",
+    credentials: true
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
@@ -49,6 +52,15 @@ app.use("/api/scholarships", scholarshipRoutes);
 
 // Server
 const PORT = process.env.PORT || 5000;
+
+
+app.get("/api/health", (req, res) => {
+    res.status(200).json({
+        message: "Backend connected successfully!",
+        status: "OK"
+    });
+});
+
 
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
