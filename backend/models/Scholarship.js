@@ -31,9 +31,9 @@ const scholarshipSchema = new mongoose.Schema({
     },
 
     // Scholarship amount (optional)
-    scholarship_amount: {
-        type: Number
-    },
+    // scholarship_amount: {
+    //     type: Number
+    // },
 
     // Last date to apply
     application_end_date: {
