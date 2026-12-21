@@ -1,0 +1,26 @@
+
+.theme-toggle {
+    position: fixed;
+    top: 18px;
+    right: 20px;
+    z-index: 1000;
+
+    padding: 10px 16px;
+
+    background: var(--bg-card);
+    color: var(--text-main);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    box-shadow: var(--shadow);
+    transition: 0.25s ease;
+}
+
+.theme-toggle:hover {
+    background: var(--bg-highlight);
+    border-color: var(--accent);
+}
