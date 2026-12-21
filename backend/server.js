@@ -13,6 +13,8 @@ import authRoutes from "./routes/authRoutes.js";
 import resourceRoutes from "./routes/resourceRoutes.js";
 import announcementRoutes from "./routes/announcementRoutes.js";
 import examinationRoutes from "./routes/examinationRoutes.js";
+import activityRoutes from "./routes/activityRoutes.js";
+
 // Middleware
 app.use(cors());
 app.use(express.json());
@@ -32,6 +34,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/resources", resourceRoutes);
 app.use("/api/announcements", announcementRoutes);
 app.use("/api/examinations", examinationRoutes);
+app.use("/api/activities", activityRoutes);
 
 
 // Server
