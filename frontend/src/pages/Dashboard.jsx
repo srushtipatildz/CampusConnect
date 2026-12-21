@@ -1,7 +1,10 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+
 import API from "../api/axios";
+import Sidebar from "../components/Sidebar";
+
 import "./Dashboard.css";
 
 function Dashboard() {
@@ -15,36 +18,44 @@ function Dashboard() {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
+
         const fetchDashboardData = async () => {
+
             try {
                 const profileResponse = await API.get("/auth/profile");
 
                 const user = profileResponse.data.user || profileResponse.data;
                 setStudent(user);
 
-                const [resourceResponse, announcementResponse, examResponse] =
-                    await Promise.all([
-                        API.get("/resources"),
-                        API.get("/announcements"),
-                        API.get("/examinations")
-                    ]);
+                const [
+                    resourceResponse,
+                    announcementResponse,
+                    examResponse
+                ] = await Promise.all([
+                    API.get("/resources"),
+                    API.get("/announcements"),
+                    API.get("/examinations")
+                ]);
 
                 setResources(resourceResponse.data.resources || []);
                 setAnnouncements(announcementResponse.data.announcements || []);
                 setExaminations(examResponse.data.examinations || []);
 
             } catch (error) {
+
                 console.log("Dashboard Error:", error);
 
                 if (error.response?.status === 401) {
                     navigate("/login");
                 }
+
             } finally {
                 setLoading(false);
             }
         };
 
         fetchDashboardData();
+
     }, [navigate]);
 
     if (loading) {
@@ -52,29 +63,28 @@ function Dashboard() {
     }
 
     return (
+
         <div className="dashboard">
 
-            <aside className="sidebar">
-                <h2>CC</h2>
-                <h3>Campus Connect</h3>
-
-                <nav>
-                    <a href="/dashboard">Dashboard</a>
-                    <a href="#resources">Resources</a>
-                    <a href="#announcements">Announcements</a>
-                    <a href="#examinations">Examinations</a>
-                </nav>
-            </aside>
+            {/* Reusable Sidebar */}
+            <Sidebar role={student?.role || "Student"} />
 
             <main className="dashboard-content">
 
+                {/* HEADER */}
                 <header className="dashboard-header">
+
                     <div>
                         <h1>Dashboard</h1>
-                        <p>Welcome back, {student?.name || "Student"}!</p>
+
+                        <p>
+                            Welcome back, {student?.name || "Student"}!
+                        </p>
                     </div>
+
                 </header>
 
+                {/* STATISTICS */}
                 <section className="stats">
 
                     <div className="stat-card">
@@ -94,57 +104,101 @@ function Dashboard() {
 
                 </section>
 
-                <section className="dashboard-section" id="announcements">
+                {/* ANNOUNCEMENTS */}
+                <section
+                    className="dashboard-section"
+                    id="announcements"
+                >
+
                     <h2>Latest Announcements</h2>
 
                     {announcements.length === 0 ? (
+
                         <p>No announcements available.</p>
+
                     ) : (
+
                         announcements.slice(0, 5).map((item) => (
+
                             <div className="content-card" key={item._id}>
+
                                 <h3>{item.title}</h3>
                                 <p>{item.description}</p>
                                 <small>{item.category}</small>
+
                             </div>
+
                         ))
+
                     )}
+
                 </section>
 
-                <section className="dashboard-section" id="examinations">
+                {/* EXAMINATIONS */}
+                <section
+                    className="dashboard-section"
+                    id="examinations"
+                >
+
                     <h2>Upcoming Examinations</h2>
 
                     {examinations.length === 0 ? (
+
                         <p>No examinations available.</p>
+
                     ) : (
+
                         examinations.slice(0, 5).map((item) => (
+
                             <div className="content-card" key={item._id}>
+
                                 <h3>{item.exam_name}</h3>
                                 <p>{item.subject}</p>
+
                                 <small>
                                     {new Date(item.exam_date).toLocaleDateString("en-IN")}
                                 </small>
+
                             </div>
+
                         ))
+
                     )}
+
                 </section>
 
-                <section className="dashboard-section" id="resources">
+                {/* RESOURCES */}
+                <section
+                    className="dashboard-section"
+                    id="resources"
+                >
+
                     <h2>Latest Resources</h2>
 
                     {resources.length === 0 ? (
+
                         <p>No resources available.</p>
+
                     ) : (
+
                         resources.slice(0, 5).map((item) => (
+
                             <div className="content-card" key={item._id}>
+
                                 <h3>{item.title}</h3>
                                 <p>{item.subject}</p>
                                 <small>{item.category}</small>
+
                             </div>
+
                         ))
+
                     )}
+
                 </section>
 
             </main>
+
         </div>
     );
 }
