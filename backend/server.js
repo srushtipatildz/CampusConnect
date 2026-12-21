@@ -16,6 +16,8 @@ import examinationRoutes from "./routes/examinationRoutes.js";
 import activityRoutes from "./routes/activityRoutes.js";
 import eventRoutes from "./routes/eventRoutes.js";
 import notificationRoutes from "./routes/notificationRoutes.js";
+import placementRoutes from "./routes/placementRoutes.js";
+
 
 // Middleware
 app.use(cors());
@@ -39,6 +41,7 @@ app.use("/api/examinations", examinationRoutes);
 app.use("/api/activities", activityRoutes);
 app.use("/api/events", eventRoutes);
 app.use("/api/notifications", notificationRoutes);
+app.use("/api/placements", placementRoutes);
 
 
 
