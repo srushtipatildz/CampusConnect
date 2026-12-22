@@ -125,39 +125,45 @@ export const deleteResource = async (req, res) => {
     }
 };
 
-// Update Resource
-export const updateResource = async (req, res) => {
+// Upload Resource
+export const uploadResource = async (req, res) => {
     try {
-        const resource = await Resource.findById(req.params.id);
+        const {
+            title,
+            description,
+            category,
+            subject
+        } = req.body;
 
-        if (!resource) {
-            return res.status(404).json({
-                message: "Resource not found"
+        // Check required fields
+        if (!title || !category) {
+            return res.status(400).json({
+                message: "Please provide title and category"
             });
         }
 
-        // Only uploader or Admin can update
-        if (
-            resource.uploadedBy.toString() !== req.user.userId &&
-            req.user.role !== "Admin"
-        ) {
-            return res.status(403).json({
-                message: "You are not allowed to update this resource"
+        // Check whether a file was selected
+        if (!req.file) {
+            return res.status(400).json({
+                message: "Please select a PDF file"
             });
         }
 
-        const { title, description, fileUrl, category, subject } = req.body;
+        // Get the uploaded file path
+        const fileUrl = req.file.path.replace(/\\/g, "/");
 
-        if (title !== undefined) resource.title = title;
-        if (description !== undefined) resource.description = description;
-        if (fileUrl !== undefined) resource.fileUrl = fileUrl;
-        if (category !== undefined) resource.category = category;
-        if (subject !== undefined) resource.subject = subject;
+        // Save resource details in database
+        const resource = await Resource.create({
+            title,
+            description,
+            fileUrl,
+            category,
+            subject,
+            uploadedBy: req.user.userId
+        });
 
-        await resource.save();
-
-        return res.status(200).json({
-            message: "Resource updated successfully",
+        return res.status(201).json({
+            message: "Resource uploaded successfully",
             resource
         });
 
