@@ -224,7 +224,10 @@
     }
 }
 
-/* RESOURCES HEADER */
+/* =================================
+   RESOURCE UPLOAD BUTTON
+================================= */
+
 .resources-header {
     display: flex;
     justify-content: space-between;
@@ -232,102 +235,196 @@
     gap: 20px;
 }
 
-/* UPLOAD RESOURCE BUTTON */
-.upload-resource-btn {
-    background: #2563eb;
-    color: white;
+.resource-upload-button {
+    background: var(--btn-primary);
+    color: #FFFFFF;
     border: none;
-    padding: 13px 22px;
-    border-radius: 8px;
-    font-size: 15px;
+    border-radius: 9px;
+    padding: 12px 18px;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
-    transition: 0.3s ease;
+    transition: 0.3s;
 }
 
-.upload-resource-btn:hover {
-    background: #1d4ed8;
+.resource-upload-button:hover {
+    background: var(--btn-secondary);
+    transform: translateY(-2px);
 }
 
-/* UPLOAD SECTION */
-.upload-resource-section {
-    background: #ffffff;
-    padding: 24px;
-    margin: 20px 0;
-    border-radius: 12px;
-    border: 1px solid #dbeafe;
+/* =================================
+   UPLOAD MODAL
+================================= */
+
+.resource-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.resource-modal {
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+}
+
+/* MODAL HEADER */
+
+.resource-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.resource-modal-header h2 {
+    font-size: 22px;
+    color: var(--text-main);
+}
+
+.resource-modal-header p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.resource-modal-close {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 28px;
+    cursor: pointer;
+    line-height: 1;
 }
 
 /* UPLOAD FORM */
-.upload-resource-section {
-    background: #ffffff;
-    padding: 25px;
-    margin: 25px 0;
-    border-radius: 12px;
-    border: 1px solid #dbeafe;
-}
 
-.upload-resource-section h2 {
-    color: #172b4d;
-    margin-bottom: 20px;
-}
-
-.upload-resource-section form {
+.resource-modal form {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
 }
 
-.upload-resource-section label {
+.resource-modal form label {
+    color: var(--text-main);
+    font-size: 13px;
     font-weight: 600;
-    color: #172b4d;
     margin-top: 8px;
 }
 
-.upload-resource-section input,
-.upload-resource-section textarea,
-.upload-resource-section select {
-    padding: 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
-    font-size: 14px;
+.resource-modal form input,
+.resource-modal form textarea,
+.resource-modal form select {
     width: 100%;
     box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    font-size: 14px;
 }
 
-.upload-resource-section textarea {
-    min-height: 90px;
+.resource-modal form input:focus,
+.resource-modal form textarea:focus,
+.resource-modal form select:focus {
+    outline: none;
+    border-color: #6596C4;
+}
+
+.resource-modal form textarea {
     resize: vertical;
 }
 
-.submit-resource-btn {
-    background: #2563eb;
-    color: white;
+.resource-file-note {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+/* UPLOAD MESSAGE */
+
+.resource-upload-message {
+    color: var(--text-secondary);
+    background: var(--bg-highlight);
+    padding: 10px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+/* MODAL ACTION BUTTONS */
+
+.resource-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.resource-cancel-button,
+.resource-submit-button {
     border: none;
-    padding: 13px;
     border-radius: 8px;
-    font-size: 15px;
+    padding: 11px 17px;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    margin-top: 12px;
+    transition: 0.3s;
 }
 
-.submit-resource-btn:hover {
-    background: #1d4ed8;
+.resource-cancel-button {
+    background: var(--bg-highlight);
+    color: var(--text-main);
 }
 
-.submit-resource-btn:disabled {
+.resource-submit-button {
+    background: var(--btn-primary);
+    color: #FFFFFF;
+}
+
+.resource-cancel-button:hover,
+.resource-submit-button:hover {
+    opacity: 0.85;
+}
+
+.resource-cancel-button:disabled,
+.resource-submit-button:disabled {
     opacity: 0.6;
     cursor: not-allowed;
 }
 
-.upload-error {
-    color: #dc2626;
-    font-size: 14px;
-}
+/* RESPONSIVE MODAL */
 
-.upload-success {
-    color: #15803d;
-    font-size: 14px;
+@media (max-width: 600px) {
+
+    .resources-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .resource-modal {
+        padding: 20px;
+    }
+
+    .resource-modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .resource-modal-actions button {
+        width: 100%;
+    }
 }
