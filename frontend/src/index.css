@@ -6,9 +6,8 @@ BY : ShwetaChavan
 /* Import Poppins and Inter fonts */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap');
 
-
 /* =================================
-   LIGHT THEME
+   LIGHT THEME - CARAMEL + MOCHA
 ================================= */
 
 :root,
@@ -17,38 +16,38 @@ BY : ShwetaChavan
     color-scheme: light;
 
     /* Background colors */
-    --bg-main: #F7F7F0;
-    --bg-sidebar: #244B3B;
-    --bg-card: #FFFFFF;
+    --bg-main: #F6F0E7;
+    --bg-sidebar: #4B342E;
+    --bg-card: #FFFCF7;
 
     /* Button colors */
-    --btn-primary: #244B3B;
-    --btn-secondary: #47765C;
+    --btn-primary: #705044;
+    --btn-secondary: #A77B62;
 
     /* Accent colors */
-    --accent: #EBAF98;
-    --bg-highlight: #F8E9E1;
+    --accent: #C6A98D;
+    --bg-highlight: #E8DCCB;
 
     /* Text colors */
-    --text-main: #29342D;
-    --text-secondary: #778078;
+    --text-main: #392B26;
+    --text-secondary: #806D61;
 
-    /* Border and shadow */
-    --border: #E1E7DF;
-    --shadow: 0 3px 12px rgba(36, 75, 59, 0.06);
+    /* Borders and shadows */
+    --border: #E7D9C9;
+    --shadow: 0 4px 14px rgba(75, 52, 46, 0.09);
 
     /* Typography */
     --font-heading: 'Poppins', sans-serif;
     --font-body: 'Inter', sans-serif;
 
     --text-on-primary: #FFFFFF;
-    --sidebar-text: #E8EEE9;
-    --focus-shadow: 0 0 0 3px rgba(235, 175, 152, 0.2);
+    --sidebar-text: #F6F0E7;
+    --focus-shadow: 0 0 0 3px rgba(167, 123, 98, 0.25);
 }
 
 
 /* =================================
-   DARK THEME
+   DARK THEME - DARK MOCHA
 ================================= */
 
 :root[data-theme="dark"] {
@@ -56,29 +55,33 @@ BY : ShwetaChavan
     color-scheme: dark;
 
     /* Background colors */
-    --bg-main: #17231D;
-    --bg-sidebar: #192D24;
-    --bg-card: #22342A;
+    --bg-main: #211A17;
+    --bg-sidebar: #181310;
+    --bg-card: #30251F;
 
     /* Button colors */
-    --btn-primary: #47765C;
-    --btn-secondary: #365D48;
+    --btn-primary: #B99173;
+    --btn-secondary: #8F6B55;
 
     /* Accent colors */
-    --accent: #EBAF98;
-    --bg-highlight: #49352F;
+    --accent: #C6A98D;
+    --bg-highlight: #49382F;
 
     /* Text colors */
-    --text-main: #F4F4EC;
-    --text-secondary: #B1BDB3;
+    --text-main: #F5EDE4;
+    --text-secondary: #C7B7A8;
 
-    /* Border and shadow */
-    --border: #35483B;
-    --shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+    /* Borders and shadows */
+    --border: #49382F;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
 
-    --text-on-primary: #FFFFFF;
-    --sidebar-text: #E8EEE9;
-    --focus-shadow: 0 0 0 3px rgba(235, 175, 152, 0.2);
+    /* Typography */
+    --font-heading: 'Poppins', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    --text-on-primary: #211A17;
+    --sidebar-text: #F5EDE4;
+    --focus-shadow: 0 0 0 3px rgba(198, 169, 141, 0.25);
 }
 
 
@@ -87,16 +90,15 @@ BY : ShwetaChavan
 ================================= */
 
 :root {
-    --color-resources: #6596C4;
-    --color-scholarships: #D6AA59;
-    --color-examinations: #A28CCB;
-    --color-events: #EBAF98;
-    --color-activities: #D98973;
-    --color-placements: #73A88A;
-    --color-announcements: #D6A15A;
-    --color-notifications: #C98291;
+    --color-resources: #8A9A82;
+    --color-scholarships: #C49A62;
+    --color-examinations: #8D829F;
+    --color-events: #C17C59;
+    --color-activities: #B87560;
+    --color-placements: #78917C;
+    --color-announcements: #B58B59;
+    --color-notifications: #AD7E83;
 }
-
 
 /* =================================
    GLOBAL RESET
@@ -193,115 +195,3 @@ button {
 
 }
 
-
-/* :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-body {
-  margin: 0;
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
-} */

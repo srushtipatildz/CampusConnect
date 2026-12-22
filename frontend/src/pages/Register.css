@@ -1,157 +1,282 @@
-/* =================================
-   REGISTER PAGE - CAMPUS CONNECT
-   Forest Green + Peach Theme
-================================= */
 
+/* Main Registration Page */
 .register-page {
     min-height: 100vh;
-    background: var(--bg-main);
     display: flex;
-    justify-content: center;
     align-items: center;
-    padding: 25px;
-    font-family: var(--font-body);
+    justify-content: center;
+    padding: 40px 20px;
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-main);
+    font-family: "Inter", sans-serif;
 }
 
+/* Decorative Background */
+.register-decoration {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.register-page .decoration-one {
+    width: 350px;
+    height: 350px;
+    top: -130px;
+    right: -100px;
+    background: var(--bg-highlight);
+    opacity: 0.45;
+}
+
+.register-page .decoration-two {
+    width: 420px;
+    height: 420px;
+    bottom: -180px;
+    left: -130px;
+    background: var(--accent);
+    opacity: 0.18;
+}
+
+/* Registration Card */
 .register-card {
-    background: var(--bg-card);
     width: 100%;
-    max-width: 430px;
-    padding: 35px 40px;
-    border-radius: 18px;
+    max-width: 460px;
+    padding: 38px 40px 28px;
+    position: relative;
+    z-index: 1;
+    background: var(--bg-card);
     border: 1px solid var(--border);
+    border-radius: 24px;
     box-shadow: var(--shadow);
 }
 
-.brand {
+/* Branding */
+.register-card .brand {
     text-align: center;
-    margin-bottom: 28px;
+    margin-bottom: 29px;
 }
 
-.brand-icon {
-    width: 55px;
-    height: 55px;
-    background: var(--btn-primary);
-    color: var(--text-on-primary);
+.register-card .brand-icon {
+    width: 62px;
+    height: 62px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 14px;
-    font-size: 20px;
-    font-weight: bold;
-    margin: 0 auto 12px;
-    box-shadow: var(--shadow);
+    margin: 0 auto 13px;
+    border-radius: 19px;
+    background: var(--bg-highlight);
+    color: var(--btn-primary);
 }
 
-.brand h1 {
-    color: var(--text-main);
+.register-card .brand h1 {
+    font-family: "Poppins", sans-serif;
     font-size: 25px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 6px;
 }
 
-.brand p {
+.register-card .brand p {
+    font-size: 13px;
     color: var(--text-secondary);
-    font-size: 12px;
-    margin-top: 7px;
 }
 
+/* Heading */
 .register-heading {
-    margin-bottom: 22px;
+    margin-bottom: 23px;
 }
 
-.register-heading h2 {
-    color: var(--text-main);
-    font-size: 23px;
+.register-eyebrow {
+    display: inline-block;
     margin-bottom: 8px;
-}
-
-.register-heading p {
-    color: var(--text-secondary);
-    font-size: 14px;
-}
-
-.form-group {
-    margin-bottom: 18px;
-}
-
-.form-group label {
-    display: block;
-    color: var(--text-main);
-    font-size: 14px;
-    font-weight: bold;
-    margin-bottom: 8px;
-}
-
-.form-group input {
-    width: 100%;
-    padding: 13px;
-    background: var(--bg-main);
-    color: var(--text-main);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    font-size: 14px;
-    outline: none;
-    transition: 0.3s;
-}
-
-.form-group input::placeholder {
-    color: var(--text-secondary);
-}
-
-.form-group input:focus {
-    border-color: var(--accent);
-    box-shadow: var(--focus-shadow);
-}
-
-.register-btn {
-    width: 100%;
-    padding: 14px;
-    background: var(--btn-primary);
-    color: var(--text-on-primary);
-    border: none;
-    border-radius: 8px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 5px;
-    transition: 0.3s;
-}
-
-.register-btn:hover {
-    background: var(--btn-secondary);
-}
-
-.register-message {
-    text-align: center;
-    margin-top: 15px;
-    font-size: 14px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
     color: var(--btn-secondary);
 }
 
-.login-link {
-    text-align: center;
-    margin-top: 23px;
-    color: var(--text-secondary);
+.register-heading h2 {
+    font-family: "Poppins", sans-serif;
+    font-size: 27px;
+    color: var(--text-main);
+    margin-bottom: 6px;
+}
+
+.register-heading p {
     font-size: 14px;
+    color: var(--text-secondary);
+}
+
+/* Form Fields */
+.register-card .form-group {
+    margin-bottom: 17px;
+}
+
+.register-card .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+/* Input Wrapper */
+.register-card .input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 50px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-main);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.register-card .input-wrapper:focus-within {
+    border-color: var(--btn-secondary);
+    box-shadow: 0 0 0 3px var(--focus-shadow);
+}
+
+.register-card .input-icon {
+    flex-shrink: 0;
+    color: var(--text-secondary);
+}
+
+.register-card .input-wrapper input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text-main);
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.register-card .input-wrapper input::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.75;
+}
+
+/* Password Toggle */
+.register-card .password-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.register-card .password-toggle:hover {
+    color: var(--btn-primary);
+}
+
+/* Create Account Button */
+.register-btn {
+    width: 100%;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 12px;
+    background: var(--btn-primary);
+    color: var(--text-on-primary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.register-btn:hover:not(:disabled) {
+    background: var(--btn-secondary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.register-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Success and Error Messages */
+.register-message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 11px 13px;
+    border-radius: 9px;
+    font-size: 13px;
+    text-align: center;
+}
+
+.register-message.success {
+    background: rgba(91, 145, 105, 0.12);
+    color: #57936A;
+}
+
+.register-message.error {
+    background: rgba(190, 75, 75, 0.10);
+    color: #C45D5D;
+}
+
+/* Login Link */
+.login-link {
+    margin-top: 23px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-secondary);
 }
 
 .login-link a {
-    color: var(--btn-primary);
-    font-weight: bold;
+    color: var(--btn-secondary);
+    font-weight: 700;
+    text-decoration: none;
 }
 
 .login-link a:hover {
-    color: var(--accent);
+    text-decoration: underline;
 }
 
+/* Footer */
 .register-footer {
+    margin-top: 26px;
+    padding-top: 17px;
+    border-top: 1px solid var(--border);
     text-align: center;
     color: var(--text-secondary);
-    font-size: 12px;
-    margin-top: 25px;
+    font-size: 11px;
 }
 
-@media (max-width: 480px) {
+.register-footer span {
+    color: var(--accent);
+    padding: 0 4px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 500px) {
+    .register-page {
+        padding: 20px 14px;
+    }
+
     .register-card {
-        padding: 28px 22px;
+        padding: 30px 23px 24px;
+        border-radius: 19px;
+    }
+
+    .register-card .brand h1 {
+        font-size: 22px;
+    }
+
+    .register-heading h2 {
+        font-size: 24px;
     }
 }

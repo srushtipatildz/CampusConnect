@@ -9,7 +9,6 @@
     flex: 1;
     min-width: 0;
     padding: 35px;
-    margin-left: 250px;
 }
 
 .events-header {
@@ -304,10 +303,8 @@
 
 @media (max-width: 768px) {
     .events-main {
-        margin-left: 0;
-        padding: 22px 16px;
-    }
-
+    padding: 22px 16px;
+}
     .events-header {
         align-items: flex-start;
         flex-direction: column;
