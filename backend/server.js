@@ -26,7 +26,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 // Connect Database
-// connectDB();
+connectDB();
 
 // Test Route
 app.get("/", (req, res) => {
