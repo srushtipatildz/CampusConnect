@@ -1,0 +1,391 @@
+
+.scholarships-layout {
+    display: flex;
+    min-height: 100vh;
+    background: var(--bg-main);
+}
+
+.scholarships-main {
+    flex: 1;
+    min-width: 0;
+    padding: 35px;
+    margin-left: 250px;
+}
+
+/* Header */
+
+.scholarships-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.scholarships-header h1 {
+    color: var(--text-main);
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.scholarships-header p {
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* Buttons */
+
+.add-scholarship-button,
+.scholarship-form-actions button,
+.scholarship-admin-actions button {
+    background: var(--btn-primary);
+    color: var(--text-on-primary);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.add-scholarship-button:hover,
+.scholarship-form-actions button:hover,
+.scholarship-admin-actions button:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+}
+
+.scholarships-message {
+    background: var(--bg-highlight);
+    color: var(--text-main);
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+/* Admin Form */
+
+.scholarship-form-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow);
+}
+
+.scholarship-form-section h2 {
+    color: var(--text-main);
+    font-size: 21px;
+    margin: 0 0 20px;
+}
+
+.scholarship-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.scholarship-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.scholarship-form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.scholarship-form-group label {
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.scholarship-form-group input,
+.scholarship-form-group select,
+.scholarship-form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-main);
+    color: var(--text-main);
+    font: inherit;
+    outline: none;
+}
+
+.scholarship-form-group input:focus,
+.scholarship-form-group select:focus,
+.scholarship-form-group textarea:focus {
+    border-color: var(--btn-secondary);
+}
+
+.scholarship-form-group textarea {
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.scholarship-form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 12px;
+}
+
+.scholarship-form-actions .cancel-scholarship-button {
+    background: var(--btn-secondary);
+}
+
+.scholarship-form-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Search and Filters */
+
+.scholarships-controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.scholarships-controls input,
+.scholarships-controls select {
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-card);
+    color: var(--text-main);
+    font: inherit;
+}
+
+.scholarships-controls input {
+    flex: 1;
+    min-width: 180px;
+}
+
+.scholarships-controls select {
+    min-width: 160px;
+}
+
+/* Scholarship Cards */
+
+.scholarships-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.scholarship-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.scholarship-card:hover {
+    transform: translateY(-3px);
+}
+
+.scholarship-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.scholarship-category,
+.scholarship-status {
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: var(--bg-highlight);
+    color: var(--text-main);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.scholarship-card h3 {
+    color: var(--text-main);
+    font-size: 19px;
+    margin: 0 0 10px;
+}
+
+.scholarship-description {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+    overflow-wrap: anywhere;
+}
+
+/* Scholarship Details */
+
+.scholarship-details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.scholarship-detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    font-size: 13px;
+}
+
+.scholarship-detail-row span {
+    color: var(--text-secondary);
+    flex-shrink: 0;
+}
+
+.scholarship-detail-row strong {
+    color: var(--text-main);
+    text-align: right;
+    overflow-wrap: anywhere;
+    font-weight: 600;
+}
+
+/* Required Documents */
+
+.scholarship-documents {
+    margin-top: 17px;
+}
+
+.scholarship-documents h4 {
+    color: var(--text-main);
+    font-size: 14px;
+    margin: 0 0 10px;
+}
+
+.scholarship-documents ul {
+    padding-left: 20px;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.scholarship-documents p {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* Application Link */
+
+.scholarship-application {
+    margin-top: 17px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.scholarship-application a {
+    display: inline-block;
+    color: var(--btn-primary);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.scholarship-application a:hover {
+    text-decoration: underline;
+}
+
+.scholarship-application span {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* Uploader */
+
+.scholarship-uploader {
+    margin-top: 15px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+/* Admin Actions */
+
+.scholarship-admin-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.scholarship-admin-actions .delete-scholarship-button {
+    background: #B54747;
+}
+
+/* Loading, Error and Empty States */
+
+.scholarships-status-message,
+.scholarships-empty {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.scholarships-empty h3 {
+    color: var(--text-main);
+    margin-top: 0;
+}
+
+.error-message {
+    color: #B54747;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 768px) {
+    .scholarships-main {
+        margin-left: 0;
+        padding: 22px 16px;
+    }
+
+    .scholarships-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .scholarships-header h1 {
+        font-size: 24px;
+    }
+
+    .scholarships-controls {
+        flex-direction: column;
+    }
+
+    .scholarships-controls input,
+    .scholarships-controls select {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 520px) {
+    .scholarship-form {
+        grid-template-columns: 1fr;
+    }
+
+    .scholarship-form-group.full-width {
+        grid-column: auto;
+    }
+
+    .scholarship-form-actions {
+        flex-direction: column;
+    }
+
+    .scholarship-form-actions button {
+        width: 100%;
+    }
+}

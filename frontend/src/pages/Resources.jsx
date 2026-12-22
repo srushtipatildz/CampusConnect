@@ -233,7 +233,7 @@ function Resources() {
 
         <div className="resources-page">
 
-            <Sidebar role={userRole} />
+            <Sidebar />
 
             <main className="resources-content">
 

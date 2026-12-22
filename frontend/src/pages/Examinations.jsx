@@ -82,7 +82,7 @@ function Examinations() {
     return (
         <div className="examinations-layout">
 
-            <Sidebar role="Student" />
+            <Sidebar />
 
             <main className="examinations-main">
 

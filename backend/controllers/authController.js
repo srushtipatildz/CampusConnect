@@ -7,7 +7,7 @@ import jwt from "jsonwebtoken";
 // REGISTER USER
 export const registerUser = async (req, res) => {
     try {
-        console.log("Request Body:", req.body);
+        //console.log("Request Body:", req.body);
         const { name, email, password, department, batch, division } = req.body;
 
         // Check required fields
@@ -65,7 +65,7 @@ export const registerUser = async (req, res) => {
 // LOGIN USER
 export const loginUser = async (req, res) => {
     try {
-        console.log("Request Body:", req.body);
+        //console.log("Request Body:", req.body);
         const { email, password } = req.body;
 
         if (!email || !password) {
@@ -143,6 +143,26 @@ export const getProfile = async (req, res) => {
         return res.status(200).json({
             message: "Profile fetched successfully",
             user
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            message: error.message
+        });
+    }
+};
+
+// LOGOUT USER
+export const logoutUser = async (req, res) => {
+    try {
+        res.clearCookie("token", {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax"
+        });
+
+        return res.status(200).json({
+            message: "Logout successful"
         });
 
     } catch (error) {

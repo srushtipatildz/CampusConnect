@@ -3,6 +3,10 @@
 // no db connectivity yet
 
 
+
+// SCHOLARSHIP ROUTES
+// CODE BY : ShwetaChavan
+
 import express from "express";
 
 import {
@@ -17,21 +21,17 @@ import { authorizeRoles } from "../middleware/roleMiddleware.js";
 
 const router = express.Router();
 
-// Teacher and Admin can create scholarships
-router.post(
-    "/",
-    protect,
-    authorizeRoles("Teacher", "Admin"),
-    createScholarship
-);
+// Only Admin can create scholarships
+router.post("/", protect, authorizeRoles("Admin"), createScholarship);
 
-// All authenticated users can view scholarships
-router.get("/", protect, getAllScholarships);
+// Only Admin can view scholarships
+// Students and Admins can view scholarships
+router.get("/", protect, authorizeRoles("Student", "Admin"), getAllScholarships);
 
-// Uploader or Admin can update scholarships
-router.put("/:id", protect, updateScholarship);
+// Only Admin can update scholarships
+router.put("/:id", protect, authorizeRoles("Admin"), updateScholarship);
 
-// Uploader or Admin can delete scholarships
-router.delete("/:id", protect, deleteScholarship);
+// Only Admin can delete scholarships
+router.delete("/:id", protect, authorizeRoles("Admin"), deleteScholarship);
 
 export default router;
