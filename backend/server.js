@@ -26,6 +26,7 @@ app.use(cors({
     credentials: true
 }));
 app.use(express.json());
+app.use("/uploads", express.static("uploads"));
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 // Connect Database

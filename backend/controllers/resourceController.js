@@ -1,15 +1,21 @@
+
 import Resource from "../models/Resource.js";
 
 // Upload Resource
 export const uploadResource = async (req, res) => {
     try {
-        const { title, description, fileUrl, category, subject } = req.body;
 
-        if (!title || !fileUrl || !category) {
+        const { title, description, category, subject } = req.body;
+
+        // Check required fields
+        if (!title || !category || !req.file) {
             return res.status(400).json({
-                message: "Please provide title, fileUrl and category"
+                message: "Please provide title, category and PDF file"
             });
         }
+
+        // Save uploaded PDF path
+        const fileUrl = `/uploads/${req.file.filename}`;
 
         const resource = await Resource.create({
             title,
@@ -20,20 +26,27 @@ export const uploadResource = async (req, res) => {
             uploadedBy: req.user.userId
         });
 
+        console.log("Resource Uploaded:", resource.title);
+
         return res.status(201).json({
             message: "Resource uploaded successfully",
             resource
         });
 
     } catch (error) {
+
         return res.status(500).json({
             message: error.message
         });
+
     }
 };
+
+
 // Get All Resources with Filters
 export const getAllResources = async (req, res) => {
     try {
+
         const { category, subject } = req.query;
 
         const filter = {};
@@ -60,14 +73,19 @@ export const getAllResources = async (req, res) => {
         });
 
     } catch (error) {
+
         return res.status(500).json({
             message: error.message
         });
+
     }
 };
+
+
 // Get Resource By ID
 export const getResourceById = async (req, res) => {
     try {
+
         const resource = await Resource.findById(req.params.id)
             .populate("uploadedBy", "name email role");
 
@@ -83,15 +101,19 @@ export const getResourceById = async (req, res) => {
         });
 
     } catch (error) {
+
         return res.status(500).json({
             message: error.message
         });
+
     }
 };
+
 
 // Delete Resource
 export const deleteResource = async (req, res) => {
     try {
+
         const resource = await Resource.findById(req.params.id);
 
         if (!resource) {
@@ -112,22 +134,26 @@ export const deleteResource = async (req, res) => {
 
         await Resource.findByIdAndDelete(req.params.id);
 
-        console.log("🗑️ Resource Deleted:", resource.title);
+        console.log("Resource Deleted:", resource.title);
 
         return res.status(200).json({
             message: "Resource deleted successfully"
         });
 
     } catch (error) {
+
         return res.status(500).json({
             message: error.message
         });
+
     }
 };
+
 
 // Update Resource
 export const updateResource = async (req, res) => {
     try {
+
         const resource = await Resource.findById(req.params.id);
 
         if (!resource) {
@@ -162,8 +188,10 @@ export const updateResource = async (req, res) => {
         });
 
     } catch (error) {
+
         return res.status(500).json({
             message: error.message
         });
+
     }
 };
