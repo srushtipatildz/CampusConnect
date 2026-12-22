@@ -18,59 +18,38 @@ function Resources() {
     const [search, setSearch] = useState("");
     const [category, setCategory] = useState("All");
 
-    // Store logged-in user's role
-    const [userRole, setUserRole] = useState("");
+    const [userRole, setUserRole] = useState("Student");
 
-    // Upload modal states
+    // Upload form states
     const [showUploadForm, setShowUploadForm] = useState(false);
     const [uploading, setUploading] = useState(false);
     const [uploadMessage, setUploadMessage] = useState("");
+    const [uploadError, setUploadError] = useState("");
+    const [fileInputKey, setFileInputKey] = useState(0);
 
-    // Upload form fields
-    const [title, setTitle] = useState("");
-    const [description, setDescription] = useState("");
-    const [subject, setSubject] = useState("");
-    const [uploadCategory, setUploadCategory] = useState("Notes");
-    const [selectedFile, setSelectedFile] = useState(null);
+    const [formData, setFormData] = useState({
+        title: "",
+        description: "",
+        subject: "",
+        category: "Notes",
+        file: null
+    });
 
-    // Fetch logged-in user's role
-    useEffect(() => {
-
-        const fetchUserProfile = async () => {
-            try {
-                const response = await API.get("/auth/profile");
-                const user = response.data.user || response.data;
-
-                setUserRole(user.role || "");
-
-            } catch (error) {
-                console.log("Profile Error:", error);
-
-                if (error.response?.status === 401) {
-                    navigate("/login", { replace: true });
-                }
-            }
-        };
-
-        fetchUserProfile();
-
-    }, [navigate]);
-
-    // Fetch resources from backend
+    // Fetch logged-in user and resources
     const fetchResources = async () => {
 
         try {
+
             const response = await API.get("/resources");
 
             setResources(response.data.resources || []);
-            setError("");
 
         } catch (error) {
 
             console.log("Resources Error:", error);
 
             if (error.response?.status === 401) {
-                navigate("/login", { replace: true });
+                navigate("/login");
             } else {
                 setError("Unable to load resources. Please try again.");
             }
@@ -81,10 +60,134 @@ function Resources() {
     };
 
     useEffect(() => {
+
+        const fetchUser = async () => {
+
+            try {
+
+                const response = await API.get("/auth/profile");
+
+                const user = response.data.user || response.data;
+
+                setUserRole(user.role);
+
+            } catch (error) {
+
+                console.log("Profile Error:", error);
+
+                if (error.response?.status === 401) {
+                    navigate("/login");
+                }
+
+            }
+
+        };
+
+        fetchUser();
         fetchResources();
     }, [navigate]);
 
-    // Search and category filter
+    // Handle form input changes
+    const handleChange = (e) => {
+
+        const { name, value } = e.target;
+
+        setFormData((previous) => ({
+            ...previous,
+            [name]: value
+        }));
+
+    };
+
+    // Handle PDF selection
+    const handleFileChange = (e) => {
+
+        const selectedFile = e.target.files[0];
+
+        if (!selectedFile) return;
+
+        if (selectedFile.type !== "application/pdf") {
+            setUploadError("Only PDF files are allowed.");
+            e.target.value = "";
+            return;
+        }
+
+        if (selectedFile.size > 5 * 1024 * 1024) {
+            setUploadError("PDF file must be smaller than 5 MB.");
+            e.target.value = "";
+            return;
+        }
+
+        setUploadError("");
+
+        setFormData((previous) => ({
+            ...previous,
+            file: selectedFile
+        }));
+
+    };
+
+    // Submit resource to backend
+    const handleUpload = async (e) => {
+
+        e.preventDefault();
+
+        setUploadMessage("");
+        setUploadError("");
+
+        if (!formData.title || !formData.category || !formData.file) {
+            setUploadError("Please fill all required fields and select a PDF.");
+            return;
+        }
+
+        try {
+
+            setUploading(true);
+
+            const data = new FormData();
+
+            data.append("title", formData.title);
+            data.append("description", formData.description);
+            data.append("subject", formData.subject);
+            data.append("category", formData.category);
+            data.append("file", formData.file);
+
+            const response = await API.post("/resources", data);
+
+            setUploadMessage(
+                response.data.message || "Resource uploaded successfully!"
+            );
+
+            setFormData({
+                title: "",
+                description: "",
+                subject: "",
+                category: "Notes",
+                file: null
+            });
+
+            setFileInputKey((previous) => previous + 1);
+
+            await fetchResources();
+
+        } catch (error) {
+
+            console.log("Upload Error:", error);
+
+            setUploadError(
+                error.response?.data?.message ||
+                "Unable to upload resource. Please try again."
+            );
+
+        } finally {
+
+            setUploading(false);
+
+        }
+
+    };
+
+    // Search and category filtering
     const filteredResources = useMemo(() => {
 
         return resources.filter((item) => {
@@ -234,27 +337,111 @@ function Resources() {
 
                     <div>
                         <h1>Academic Resources</h1>
+
                         <p>
                             Find your notes, PDFs, and study materials in one place.
                         </p>
                     </div>
 
-                    {/* Upload button for Teacher and Admin */}
                     {(userRole === "Teacher" || userRole === "Admin") && (
 
                         <button
-                            className="resource-upload-button"
+                            className="upload-resource-btn"
                             onClick={() => {
+                                setShowUploadForm(!showUploadForm);
                                 setUploadMessage("");
-                                setShowUploadForm(true);
+                                setUploadError("");
                             }}
                         >
-                            + Upload Resource
+                            {showUploadForm ? "Close Form" : "+ Upload Resource"}
                         </button>
 
                     )}
 
                 </header>
+
+                {/* UPLOAD FORM */}
+                {showUploadForm && (
+                    <section className="upload-resource-section">
+
+                        <h2>Upload Academic Resource</h2>
+
+                        <form onSubmit={handleUpload}>
+
+                            <label>Resource Title *</label>
+
+                            <input
+                                type="text"
+                                name="title"
+                                placeholder="Enter resource title"
+                                value={formData.title}
+                                onChange={handleChange}
+                                required
+                            />
+
+                            <label>Description</label>
+
+                            <textarea
+                                name="description"
+                                placeholder="Enter resource description"
+                                value={formData.description}
+                                onChange={handleChange}
+                            />
+
+                            <label>Subject</label>
+
+                            <input
+                                type="text"
+                                name="subject"
+                                placeholder="Enter subject name"
+                                value={formData.subject}
+                                onChange={handleChange}
+                            />
+
+                            <label>Category *</label>
+
+                            <select
+                                name="category"
+                                value={formData.category}
+                                onChange={handleChange}
+                                required
+                            >
+                                <option value="Notes">Notes</option>
+                                <option value="PDF">PDF</option>
+                                <option value="Syllabus">Syllabus</option>
+                                <option value="Other">Other</option>
+                            </select>
+
+                            <label>Select PDF File * (Maximum 5 MB)</label>
+
+                            <input
+                                key={fileInputKey}
+                                type="file"
+                                accept=".pdf,application/pdf"
+                                onChange={handleFileChange}
+                                required
+                            />
+
+                            {uploadError && (
+                                <p className="upload-error">{uploadError}</p>
+                            )}
+
+                            {uploadMessage && (
+                                <p className="upload-success">{uploadMessage}</p>
+                            )}
+
+                            <button
+                                type="submit"
+                                className="submit-resource-btn"
+                                disabled={uploading}
+                            >
+                                {uploading ? "Uploading..." : "Submit Resource"}
+                            </button>
+
+                        </form>
+
+                    </section>
+                )}
 
                 {/* SEARCH AND FILTER */}
                 <section className="resource-controls">
@@ -281,7 +468,9 @@ function Resources() {
 
                 {/* RESOURCE COUNT */}
                 <div className="resource-count">
+
                     <p>{filteredResources.length} resources found</p>
+
                 </div>
 
                 {/* RESOURCE LIST */}
@@ -300,10 +489,13 @@ function Resources() {
                 ) : filteredResources.length === 0 ? (
 
                     <div className="resource-empty">
+
                         <h2>No Resources Found</h2>
+
                         <p>
                             Try changing your search or category filter.
                         </p>
+
                     </div>
 
                 ) : (

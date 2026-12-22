@@ -1,6 +1,3 @@
-// EVENT CONTROLLER
-// CODE BY : ShwetaChavan
-// no db connectivity yet
 
 import Event from "../models/Event.js";
 
@@ -45,9 +42,18 @@ export const createEvent = async (req, res) => {
             });
         }
 
+        // Validate capacity
+        if (!Number.isInteger(Number(capacity)) || Number(capacity) <= 0) {
+            return res.status(400).json({
+                message: "Capacity must be a positive number"
+            });
+        }
+
         // Validate registration deadline
+        let deadline;
+
         if (registration_deadline) {
-            const deadline = new Date(registration_deadline);
+            deadline = new Date(registration_deadline);
 
             if (
                 isNaN(deadline.getTime()) ||
@@ -65,9 +71,9 @@ export const createEvent = async (req, res) => {
             description,
             event_date: eventDate,
             venue,
-            capacity,
-            registration_deadline,
-            registration_link, // External registration link will be added later
+            capacity: Number(capacity),
+            registration_deadline: deadline,
+            registration_link,
             target_academic_year,
             registration_status,
             uploaded_by: req.user.userId
@@ -127,16 +133,16 @@ export const getAllEvents = async (req, res) => {
 };
 
 
-// // Update Event
-// export const updateEvent = async (req, res) => {
-//     try {
-//         const event = await Event.findById(req.params.id);
+// Update Event
+export const updateEvent = async (req, res) => {
+    try {
+        const event = await Event.findById(req.params.id);
 
-//         if (!event) {
-//             return res.status(404).json({
-//                 message: "Event not found"
-//             });
-//         }
+        if (!event) {
+            return res.status(404).json({
+                message: "Event not found"
+            });
+        }
 
         // Only uploader or Admin can update
         if (
@@ -166,11 +172,21 @@ export const getAllEvents = async (req, res) => {
         if (event_type !== undefined) event.event_type = event_type;
         if (description !== undefined) event.description = description;
         if (venue !== undefined) event.venue = venue;
-        if (capacity !== undefined) event.capacity = capacity;
         if (registration_link !== undefined) event.registration_link = registration_link;
         if (target_academic_year !== undefined) event.target_academic_year = target_academic_year;
         if (registration_status !== undefined) event.registration_status = registration_status;
 
+        if (capacity !== undefined) {
+            if (!Number.isInteger(Number(capacity)) || Number(capacity) <= 0) {
+                return res.status(400).json({
+                    message: "Capacity must be a positive number"
+                });
+            }
+
+            event.capacity = Number(capacity);
+        }
+
+        // Validate updated event date
         if (event_date !== undefined) {
             const newEventDate = new Date(event_date);
 
@@ -183,6 +199,7 @@ export const getAllEvents = async (req, res) => {
             event.event_date = newEventDate;
         }
 
+        // Update registration deadline
         if (registration_deadline !== undefined) {
             if (registration_deadline === null || registration_deadline === "") {
                 event.registration_deadline = undefined;
@@ -199,7 +216,7 @@ export const getAllEvents = async (req, res) => {
             }
         }
 
-        // Validate deadline against the final event date
+        // Validate deadline against final event date
         if (
             event.registration_deadline &&
             event.registration_deadline > event.event_date
@@ -224,16 +241,16 @@ export const getAllEvents = async (req, res) => {
 };
 
 
-// // Delete Event
-// export const deleteEvent = async (req, res) => {
-//     try {
-//         const event = await Event.findById(req.params.id);
+// Delete Event
+export const deleteEvent = async (req, res) => {
+    try {
+        const event = await Event.findById(req.params.id);
 
-//         if (!event) {
-//             return res.status(404).json({
-//                 message: "Event not found"
-//             });
-//         }
+        if (!event) {
+            return res.status(404).json({
+                message: "Event not found"
+            });
+        }
 
         // Only uploader or Admin can delete
         if (
