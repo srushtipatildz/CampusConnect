@@ -89,7 +89,7 @@ function Announcements() {
 
         <div className="announcements-page">
 
-            <Sidebar role="Student" />
+            <Sidebar />
 
             <main className="announcements-content">
 

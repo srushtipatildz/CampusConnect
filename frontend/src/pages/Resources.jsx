@@ -89,7 +89,7 @@ function Resources() {
 
         <div className="resources-page">
 
-            <Sidebar role="Student" />
+            <Sidebar />
 
             <main className="resources-content">
 
