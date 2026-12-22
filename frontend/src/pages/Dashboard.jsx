@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -17,6 +18,8 @@ function Dashboard() {
     const [resources, setResources] = useState([]);
     const [announcements, setAnnouncements] = useState([]);
     const [examinations, setExaminations] = useState([]);
+    const [events, setEvents] = useState([]);
+    const [scholarships, setScholarships] = useState([]);
 
     const [loading, setLoading] = useState(true);
     const [errorMessage, setErrorMessage] = useState("");
@@ -27,13 +30,12 @@ function Dashboard() {
 
             try {
 
-                // Fetch the currently logged-in user's profile
+                // Get logged-in user's profile
                 const profileResponse = await API.get("/auth/profile");
 
                 const loggedInUser =
                     profileResponse.data.user || profileResponse.data;
 
-                // Check whether the user has a valid role
                 const validRoles = ["Student", "Teacher", "Admin"];
 
                 if (!loggedInUser?.role ||
@@ -45,24 +47,34 @@ function Dashboard() {
 
                 setUser(loggedInUser);
 
-                // Fetch dashboard information
-                const [
-                    resourceResponse,
-                    announcementResponse,
-                    examResponse
-                ] = await Promise.all([
+                // Fetch common dashboard information
+                const requests = [
                     API.get("/resources"),
                     API.get("/announcements"),
-                    API.get("/examinations")
-                ]);
+                    API.get("/examinations"),
+                    API.get("/events")
+                ];
 
-                setResources(resourceResponse.data.resources || []);
-                setAnnouncements(
-                    announcementResponse.data.announcements || []
-                );
-                setExaminations(
-                    examResponse.data.examinations || []
-                );
+                // Only Students and Admins can access Scholarships
+                if (
+                    loggedInUser.role === "Student" ||
+                    loggedInUser.role === "Admin"
+                ) {
+                    requests.push(API.get("/scholarships"));
+                }
+
+                const responses = await Promise.all(requests);
+
+                setResources(responses[0].data.resources || []);
+                setAnnouncements(responses[1].data.announcements || []);
+                setExaminations(responses[2].data.examinations || []);
+                setEvents(responses[3].data.events || []);
+
+                if (responses[4]) {
+                    setScholarships(
+                        responses[4].data.scholarships || []
+                    );
+                }
 
             } catch (error) {
 
@@ -86,22 +98,21 @@ function Dashboard() {
 
     }, [navigate]);
 
-    // Loading screen
     if (loading) {
         return <h2 className="loading">Loading Dashboard...</h2>;
     }
 
-    // Error screen
     if (errorMessage) {
         return <h2 className="loading">{errorMessage}</h2>;
     }
 
-    // Select dashboard according to the database role
     const dashboardProps = {
         user,
         resources,
         announcements,
-        examinations
+        examinations,
+        events,
+        scholarships
     };
 
     if (user.role === "Student") {
