@@ -1,0 +1,215 @@
+
+/* =================================
+   ANNOUNCEMENTS PAGE - CAMPUS CONNECT
+   Forest Green + Peach Theme
+================================= */
+
+.announcements-page {
+    display: flex;
+    min-height: 100vh;
+    background: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-body);
+}
+
+.announcements-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px;
+}
+
+/* HEADER */
+
+.announcements-header {
+    margin-bottom: 30px;
+}
+
+.announcements-header h1 {
+    color: var(--text-main);
+    font-size: 28px;
+}
+
+.announcements-header p {
+    color: var(--text-secondary);
+    margin-top: 8px;
+}
+
+/* SEARCH AND FILTER */
+
+.announcement-controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.announcement-controls input,
+.announcement-controls select {
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg-card);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    font-size: 14px;
+}
+
+.announcement-controls input {
+    flex: 1;
+    min-width: 0;
+}
+
+.announcement-controls select {
+    min-width: 190px;
+}
+
+.announcement-controls input:focus,
+.announcement-controls select:focus {
+    outline: none;
+    border-color: #D6A15A;
+}
+
+/* ANNOUNCEMENT COUNT */
+
+.announcement-count {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* ANNOUNCEMENT LIST */
+
+.announcement-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+/* ANNOUNCEMENT CARD */
+
+.announcement-card {
+    background: var(--bg-card);
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-left: 4px solid #D6A15A;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    transition: 0.3s;
+}
+
+.announcement-card:hover {
+    border-color: #D6A15A;
+    transform: translateY(-2px);
+}
+
+/* CARD HEADER */
+
+.announcement-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.announcement-category {
+    display: inline-block;
+    background: var(--bg-highlight);
+    color: var(--text-main);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.announcement-date {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* CARD CONTENT */
+
+.announcement-card h2 {
+    color: var(--text-main);
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.announcement-description {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-bottom: 20px;
+}
+
+/* CARD FOOTER */
+
+.announcement-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-top: 1px solid var(--border);
+    padding-top: 15px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* EMPTY AND ERROR STATES */
+
+.announcement-empty {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 45px 20px;
+    text-align: center;
+}
+
+.announcement-empty h2 {
+    color: var(--text-main);
+    margin-bottom: 10px;
+}
+
+.announcement-empty p,
+.announcement-message {
+    color: var(--text-secondary);
+}
+
+.announcement-message {
+    padding: 25px 0;
+}
+
+.announcement-error {
+    color: #C65C5C;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .announcements-page {
+        flex-direction: column;
+    }
+
+    .announcements-content {
+        padding: 20px;
+    }
+
+    .announcement-controls {
+        flex-direction: column;
+    }
+
+    .announcement-controls select {
+        width: 100%;
+    }
+
+    .announcement-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .announcement-footer {
+        flex-direction: column;
+    }
+}

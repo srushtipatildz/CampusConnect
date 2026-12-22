@@ -6,9 +6,9 @@ function Sidebar({ role = "Student" }) {
     // Navigation links currently supported by the dashboard
     const navigationItems = [
         { label: "Dashboard", href: "/dashboard" },
-        { label: "Resources", href: "#resources" },
-        { label: "Announcements", href: "#announcements" },
-        { label: "Examinations", href: "#examinations" }
+        { label: "Resources", href: "/resources" },
+        { label: "Announcements", href: "/announcements" },
+        { label: "Examinations", href: "/examinations" }
     ];
 
     return (

@@ -1,0 +1,225 @@
+
+/* =================================
+   RESOURCES PAGE - CAMPUS CONNECT
+   Forest Green + Peach Theme
+================================= */
+
+.resources-page {
+    display: flex;
+    min-height: 100vh;
+    background: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-body);
+}
+
+.resources-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px;
+}
+
+/* HEADER */
+
+.resources-header {
+    margin-bottom: 30px;
+}
+
+.resources-header h1 {
+    color: var(--text-main);
+    font-size: 28px;
+}
+
+.resources-header p {
+    color: var(--text-secondary);
+    margin-top: 8px;
+}
+
+/* SEARCH AND FILTER */
+
+.resource-controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.resource-controls input,
+.resource-controls select {
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg-card);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    font-size: 14px;
+}
+
+.resource-controls input {
+    flex: 1;
+    min-width: 0;
+}
+
+.resource-controls select {
+    min-width: 180px;
+}
+
+.resource-controls input:focus,
+.resource-controls select:focus {
+    outline: none;
+    border-color: #6596C4;
+}
+
+/* RESOURCE COUNT */
+
+.resource-count {
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+/* RESOURCE GRID */
+
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* RESOURCE CARD */
+
+.resource-card {
+    background: var(--bg-card);
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    transition: 0.3s;
+}
+
+.resource-card:hover {
+    border-color: #6596C4;
+    transform: translateY(-3px);
+}
+
+.resource-category {
+    display: inline-block;
+    background: #6596C4;
+    color: #FFFFFF;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.resource-card h2 {
+    color: var(--text-main);
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.resource-subject {
+    color: #6596C4;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.resource-description {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* CARD FOOTER */
+
+.resource-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid var(--border);
+    padding-top: 15px;
+}
+
+.resource-footer small {
+    color: var(--text-secondary);
+}
+
+.resource-open-button {
+    background: var(--btn-primary);
+    color: #FFFFFF;
+    padding: 9px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.resource-open-button:hover {
+    background: var(--btn-secondary);
+}
+
+.resource-open-button.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* EMPTY AND ERROR MESSAGES */
+
+.resource-empty {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 45px 20px;
+    text-align: center;
+}
+
+.resource-empty h2 {
+    margin-bottom: 10px;
+    color: var(--text-main);
+}
+
+.resource-empty p,
+.resource-message {
+    color: var(--text-secondary);
+}
+
+.resource-message {
+    padding: 25px 0;
+}
+
+.resource-error {
+    color: #C65C5C;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .resource-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .resources-page {
+        flex-direction: column;
+    }
+
+    .resources-content {
+        padding: 20px;
+    }
+
+    .resource-controls {
+        flex-direction: column;
+    }
+
+    .resource-controls select {
+        width: 100%;
+    }
+
+    .resource-footer {
+        flex-wrap: wrap;
+    }
+}
