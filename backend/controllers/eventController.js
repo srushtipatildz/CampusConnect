@@ -1,3 +1,4 @@
+
 // EVENT CONTROLLER
 // CODE BY : ShwetaChavan
 // no db connectivity yet
@@ -67,7 +68,7 @@ export const createEvent = async (req, res) => {
             venue,
             capacity,
             registration_deadline,
-            registration_link, // External registration link will be added later
+            registration_link,
             target_academic_year,
             registration_status,
             uploaded_by: req.user.userId
@@ -127,16 +128,16 @@ export const getAllEvents = async (req, res) => {
 };
 
 
-// // Update Event
-// export const updateEvent = async (req, res) => {
-//     try {
-//         const event = await Event.findById(req.params.id);
+// Update Event
+export const updateEvent = async (req, res) => {
+    try {
+        const event = await Event.findById(req.params.id);
 
-//         if (!event) {
-//             return res.status(404).json({
-//                 message: "Event not found"
-//             });
-//         }
+        if (!event) {
+            return res.status(404).json({
+                message: "Event not found"
+            });
+        }
 
         // Only uploader or Admin can update
         if (
@@ -224,16 +225,16 @@ export const getAllEvents = async (req, res) => {
 };
 
 
-// // Delete Event
-// export const deleteEvent = async (req, res) => {
-//     try {
-//         const event = await Event.findById(req.params.id);
+// Delete Event
+export const deleteEvent = async (req, res) => {
+    try {
+        const event = await Event.findById(req.params.id);
 
-//         if (!event) {
-//             return res.status(404).json({
-//                 message: "Event not found"
-//             });
-//         }
+        if (!event) {
+            return res.status(404).json({
+                message: "Event not found"
+            });
+        }
 
         // Only uploader or Admin can delete
         if (
