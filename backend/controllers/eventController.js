@@ -127,16 +127,16 @@ export const getAllEvents = async (req, res) => {
 };
 
 
-// Update Event
-export const updateEvent = async (req, res) => {
-    try {
-        const event = await Event.findById(req.params.id);
+// // Update Event
+// export const updateEvent = async (req, res) => {
+//     try {
+//         const event = await Event.findById(req.params.id);
 
-        if (!event) {
-            return res.status(404).json({
-                message: "Event not found"
-            });
-        }
+//         if (!event) {
+//             return res.status(404).json({
+//                 message: "Event not found"
+//             });
+//         }
 
         // Only uploader or Admin can update
         if (
@@ -224,16 +224,16 @@ export const updateEvent = async (req, res) => {
 };
 
 
-// Delete Event
-export const deleteEvent = async (req, res) => {
-    try {
-        const event = await Event.findById(req.params.id);
+// // Delete Event
+// export const deleteEvent = async (req, res) => {
+//     try {
+//         const event = await Event.findById(req.params.id);
 
-        if (!event) {
-            return res.status(404).json({
-                message: "Event not found"
-            });
-        }
+//         if (!event) {
+//             return res.status(404).json({
+//                 message: "Event not found"
+//             });
+//         }
 
         // Only uploader or Admin can delete
         if (

@@ -4,7 +4,8 @@ import express from "express";
 import {
     registerUser,
     loginUser,
-    getProfile
+    getProfile,
+    logoutUser
 } from "../controllers/authController.js";
 
 import { protect } from "../middleware/authMiddleware.js";
@@ -20,7 +21,9 @@ router.post("/login", loginUser);
 
 //Get Profile
 router.get("/profile", protect, getProfile);
-export default router;
+
+// Logout API
+router.post("/logout", logoutUser);
 
 // authorisation: 
 router.get("/student-dashboard", protect, authorizeRoles("Student"), (req, res) => {
@@ -35,3 +38,5 @@ router.get("/admin-dashboard", protect, authorizeRoles("Admin"), (req, res) => {
         message: "Welcome to Admin Dashboard"
     });
 });
+
+export default router;
