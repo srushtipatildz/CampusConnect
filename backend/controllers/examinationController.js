@@ -1,7 +1,7 @@
 
 import Examination from "../models/Examination.js";
 
-// CREATE EXAMINATION
+// CREATE EXAMINATION - Teacher/Admin
 export const createExamination = async (req, res) => {
     try {
         const {
@@ -42,8 +42,6 @@ export const createExamination = async (req, res) => {
             document_path,
             uploaded_by: req.user.userId
         });
-
-        console.log("Examination created successfully!");
 
         res.status(201).json({
             message: "Examination created successfully",
@@ -97,7 +95,68 @@ export const getExaminationById = async (req, res) => {
 };
 
 
-// DELETE EXAMINATION
+// UPDATE EXAMINATION - Teacher/Admin
+export const updateExamination = async (req, res) => {
+    try {
+        const {
+            exam_name,
+            exam_type,
+            course,
+            mca_year,
+            academic_year,
+            semester,
+            subject,
+            exam_date,
+            start_time,
+            end_time,
+            document_path
+        } = req.body;
+
+        if (
+            !exam_name || !exam_type || !course ||
+            !mca_year || !academic_year || !semester ||
+            !subject || !exam_date || !start_time || !end_time
+        ) {
+            return res.status(400).json({
+                message: "Please provide all required examination details"
+            });
+        }
+
+        const examination = await Examination.findById(req.params.id);
+
+        if (!examination) {
+            return res.status(404).json({
+                message: "Examination not found"
+            });
+        }
+
+        examination.exam_name = exam_name;
+        examination.exam_type = exam_type;
+        examination.course = course;
+        examination.mca_year = mca_year;
+        examination.academic_year = academic_year;
+        examination.semester = semester;
+        examination.subject = subject;
+        examination.exam_date = exam_date;
+        examination.start_time = start_time;
+        examination.end_time = end_time;
+        examination.document_path = document_path;
+
+        await examination.save();
+
+        res.status(200).json({
+            message: "Examination updated successfully",
+            examination
+        });
+
+    } catch (error) {
+        console.log("Update Examination Error:", error.message);
+        res.status(500).json({ message: error.message });
+    }
+};
+
+
+// DELETE EXAMINATION - Teacher/Admin
 export const deleteExamination = async (req, res) => {
     try {
         const examination = await Examination.findById(req.params.id);
@@ -108,18 +167,7 @@ export const deleteExamination = async (req, res) => {
             });
         }
 
-        if (
-            examination.uploaded_by.toString() !== req.user.userId &&
-            req.user.role !== "Admin"
-        ) {
-            return res.status(403).json({
-                message: "You are not allowed to delete this examination"
-            });
-        }
-
         await examination.deleteOne();
-
-        console.log("Examination deleted successfully!");
 
         res.status(200).json({
             message: "Examination deleted successfully"
