@@ -4,41 +4,201 @@ import API from "../api/axios";
 import Sidebar from "../components/Sidebar";
 import "./Examinations.css";
 
+const initialForm = {
+    exam_name: "",
+    exam_type: "Assessment 1",
+    course: "MCA",
+    mca_year: "FY MCA",
+    academic_year: "",
+    semester: "1",
+    subject: "",
+    exam_date: "",
+    start_time: "",
+    end_time: "",
+    document_path: ""
+};
+
 function Examinations() {
+
     const [examinations, setExaminations] = useState([]);
     const [search, setSearch] = useState("");
     const [selectedType, setSelectedType] = useState("All");
 
+    const [role, setRole] = useState("");
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [message, setMessage] = useState("");
 
-    // Fetch examinations from the backend
+    const [showForm, setShowForm] = useState(false);
+    const [editingId, setEditingId] = useState(null);
+    const [formData, setFormData] = useState(initialForm);
+    const [saving, setSaving] = useState(false);
+
+    // Check logged-in user
     useEffect(() => {
-        const fetchExaminations = async () => {
+        const fetchUser = async () => {
             try {
-                setLoading(true);
-                setError("");
-
-                const response = await API.get("/examinations");
-
-                setExaminations(response.data.examinations || []);
-
+                const response = await API.get("/auth/profile");
+                setRole(response.data.user.role);
             } catch (err) {
-                console.error("Error fetching examinations:", err);
-
-                setError(
-                    err.response?.data?.message ||
-                    "Unable to load examinations. Please try again."
-                );
-            } finally {
-                setLoading(false);
+                console.error("Unable to fetch user:", err);
             }
         };
 
+        fetchUser();
+    }, []);
+
+    // Check whether user can manage examinations
+    const canManage = role === "Teacher" || role === "Admin";
+
+    // Fetch examinations
+    const fetchExaminations = async () => {
+        try {
+            setLoading(true);
+            setError("");
+
+            const response = await API.get("/examinations");
+
+            setExaminations(response.data.examinations || []);
+
+        } catch (err) {
+            console.error("Error fetching examinations:", err);
+
+            setError(
+                err.response?.data?.message ||
+                "Unable to load examinations. Please try again."
+            );
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    useEffect(() => {
         fetchExaminations();
     }, []);
 
-    // Examination types from the backend model
+    // Handle form input changes
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+
+        setFormData((previous) => ({
+            ...previous,
+            [name]: value
+        }));
+    };
+
+    // Open add examination form
+    const handleAdd = () => {
+        setEditingId(null);
+        setFormData(initialForm);
+        setMessage("");
+        setError("");
+        setShowForm(true);
+    };
+
+    // Open edit examination form
+    const handleEdit = (exam) => {
+        setEditingId(exam._id);
+
+        setFormData({
+            exam_name: exam.exam_name,
+            exam_type: exam.exam_type,
+            course: exam.course,
+            mca_year: exam.mca_year,
+            academic_year: exam.academic_year,
+            semester: String(exam.semester),
+            subject: exam.subject,
+            exam_date: exam.exam_date
+                ? new Date(exam.exam_date).toISOString().slice(0, 10)
+                : "",
+            start_time: exam.start_time,
+            end_time: exam.end_time,
+            document_path: exam.document_path || ""
+        });
+
+        setMessage("");
+        setError("");
+        setShowForm(true);
+    };
+
+    // Submit examination form
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        try {
+            setSaving(true);
+            setError("");
+            setMessage("");
+
+            const payload = {
+                ...formData,
+                semester: Number(formData.semester)
+            };
+
+            if (editingId) {
+                await API.put(`/examinations/${editingId}`, payload);
+                setMessage("Examination updated successfully!");
+            } else {
+                await API.post("/examinations", payload);
+                setMessage("Examination added successfully!");
+            }
+
+            setShowForm(false);
+            setEditingId(null);
+            setFormData(initialForm);
+
+            await fetchExaminations();
+
+        } catch (err) {
+            console.error("Error saving examination:", err);
+
+            setError(
+                err.response?.data?.message ||
+                "Unable to save examination."
+            );
+        } finally {
+            setSaving(false);
+        }
+    };
+
+    // Delete examination
+    const handleDelete = async (id) => {
+
+        const confirmDelete = window.confirm(
+            "Are you sure you want to delete this examination?"
+        );
+
+        if (!confirmDelete) return;
+
+        try {
+            setError("");
+            setMessage("");
+
+            await API.delete(`/examinations/${id}`);
+
+            setMessage("Examination deleted successfully!");
+
+            await fetchExaminations();
+
+        } catch (err) {
+            console.error("Error deleting examination:", err);
+
+            setError(
+                err.response?.data?.message ||
+                "Unable to delete examination."
+            );
+        }
+    };
+
+    // Close form
+    const handleCancel = () => {
+        setShowForm(false);
+        setEditingId(null);
+        setFormData(initialForm);
+        setError("");
+    };
+
+    // Examination types
     const examinationTypes = [
         "All",
         "Assessment 1",
@@ -47,8 +207,9 @@ function Examinations() {
         "End Sem Practical"
     ];
 
-    // Search and filter examinations
+    // Search and filter
     const filteredExaminations = examinations.filter((exam) => {
+
         const searchText = search.toLowerCase();
 
         const matchesSearch =
@@ -86,6 +247,7 @@ function Examinations() {
 
             <main className="examinations-main">
 
+                {/* Header */}
                 <div className="examinations-header">
                     <div>
                         <h1>Examinations</h1>
@@ -93,9 +255,222 @@ function Examinations() {
                             View your examination schedule and important details.
                         </p>
                     </div>
+
+                    {canManage && (
+                        <button
+                            className="exam-add-btn"
+                            onClick={handleAdd}
+                        >
+                            + Add Examination
+                        </button>
+                    )}
                 </div>
 
-                {/* Search and filter section */}
+                {/* Messages */}
+                {message && (
+                    <div className="exam-success-message">
+                        {message}
+                    </div>
+                )}
+
+                {error && (
+                    <div className="examinations-message error-message">
+                        {error}
+                    </div>
+                )}
+
+                {/* Add/Edit Examination Form */}
+                {showForm && canManage && (
+                    <div className="exam-form-container">
+
+                        <div className="exam-form-header">
+                            <h2>
+                                {editingId
+                                    ? "Edit Examination"
+                                    : "Add New Examination"}
+                            </h2>
+
+                            <button
+                                type="button"
+                                className="exam-close-btn"
+                                onClick={handleCancel}
+                            >
+                                ×
+                            </button>
+                        </div>
+
+                        <form
+                            className="exam-form"
+                            onSubmit={handleSubmit}
+                        >
+
+                            <div className="exam-form-grid">
+
+                                <div className="exam-form-group">
+                                    <label>Examination Name</label>
+                                    <input
+                                        name="exam_name"
+                                        value={formData.exam_name}
+                                        onChange={handleChange}
+                                        placeholder="Enter examination name"
+                                        required
+                                    />
+                                </div>
+
+                                <div className="exam-form-group">
+                                    <label>Examination Type</label>
+                                    <select
+                                        name="exam_type"
+                                        value={formData.exam_type}
+                                        onChange={handleChange}
+                                        required
+                                    >
+                                        {examinationTypes
+                                            .filter(type => type !== "All")
+                                            .map(type => (
+                                                <option key={type} value={type}>
+                                                    {type}
+                                                </option>
+                                            ))}
+                                    </select>
+                                </div>
+
+                                <div className="exam-form-group">
+                                    <label>Course</label>
+                                    <input
+                                        name="course"
+                                        value={formData.course}
+                                        onChange={handleChange}
+                                        required
+                                    />
+                                </div>
+
+                                <div className="exam-form-group">
+                                    <label>MCA Year</label>
+                                    <select
+                                        name="mca_year"
+                                        value={formData.mca_year}
+                                        onChange={handleChange}
+                                        required
+                                    >
+                                        <option value="FY MCA">FY MCA</option>
+                                        <option value="SY MCA">SY MCA</option>
+                                    </select>
+                                </div>
+
+                                <div className="exam-form-group">
+                                    <label>Academic Year</label>
+                                    <input
+                                        name="academic_year"
+                                        value={formData.academic_year}
+                                        onChange={handleChange}
+                                        placeholder="2026-27"
+                                        required
+                                    />
+                                </div>
+
+                                <div className="exam-form-group">
+                                    <label>Semester</label>
+                                    <select
+                                        name="semester"
+                                        value={formData.semester}
+                                        onChange={handleChange}
+                                        required
+                                    >
+                                        {[1, 2, 3, 4].map(number => (
+                                            <option key={number} value={number}>
+                                                Semester {number}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </div>
+
+                                <div className="exam-form-group">
+                                    <label>Subject</label>
+                                    <input
+                                        name="subject"
+                                        value={formData.subject}
+                                        onChange={handleChange}
+                                        placeholder="Enter subject"
+                                        required
+                                    />
+                                </div>
+
+                                <div className="exam-form-group">
+                                    <label>Examination Date</label>
+                                    <input
+                                        type="date"
+                                        name="exam_date"
+                                        value={formData.exam_date}
+                                        onChange={handleChange}
+                                        required
+                                    />
+                                </div>
+
+                                <div className="exam-form-group">
+                                    <label>Start Time</label>
+                                    <input
+                                        type="time"
+                                        name="start_time"
+                                        value={formData.start_time}
+                                        onChange={handleChange}
+                                        required
+                                    />
+                                </div>
+
+                                <div className="exam-form-group">
+                                    <label>End Time</label>
+                                    <input
+                                        type="time"
+                                        name="end_time"
+                                        value={formData.end_time}
+                                        onChange={handleChange}
+                                        required
+                                    />
+                                </div>
+
+                                <div className="exam-form-group exam-full-width">
+                                    <label>Examination Document URL (Optional)</label>
+                                    <input
+                                        type="url"
+                                        name="document_path"
+                                        value={formData.document_path}
+                                        onChange={handleChange}
+                                        placeholder="https://example.com/exam.pdf"
+                                    />
+                                </div>
+
+                            </div>
+
+                            <div className="exam-form-actions">
+
+                                <button
+                                    type="button"
+                                    className="exam-cancel-btn"
+                                    onClick={handleCancel}
+                                >
+                                    Cancel
+                                </button>
+
+                                <button
+                                    type="submit"
+                                    className="exam-save-btn"
+                                    disabled={saving}
+                                >
+                                    {saving
+                                        ? "Saving..."
+                                        : editingId
+                                            ? "Update Examination"
+                                            : "Add Examination"}
+                                </button>
+
+                            </div>
+
+                        </form>
+                    </div>
+                )}
+
+                {/* Search and Filter */}
                 <div className="examinations-controls">
 
                     <input
@@ -109,7 +484,7 @@ function Examinations() {
                         value={selectedType}
                         onChange={(e) => setSelectedType(e.target.value)}
                     >
-                        {examinationTypes.map((type) => (
+                        {examinationTypes.map(type => (
                             <option key={type} value={type}>
                                 {type === "All" ? "All Exam Types" : type}
                             </option>
@@ -118,17 +493,10 @@ function Examinations() {
 
                 </div>
 
-                {/* Loading state */}
+                {/* Loading */}
                 {loading && (
                     <div className="examinations-message">
                         Loading examinations...
-                    </div>
-                )}
-
-                {/* Error state */}
-                {!loading && error && (
-                    <div className="examinations-message error-message">
-                        {error}
                     </div>
                 )}
 
@@ -153,11 +521,12 @@ function Examinations() {
                         </div>
                     )}
 
-                {/* Examination cards */}
+                {/* Examination Cards */}
                 {!loading && !error && (
                     <div className="examinations-grid">
 
-                        {filteredExaminations.map((exam) => (
+                        {filteredExaminations.map(exam => (
+
                             <div
                                 className="examination-card"
                                 key={exam._id}
@@ -215,19 +584,13 @@ function Examinations() {
 
                                 {exam.document_path && (
                                     <div className="exam-document">
-                                        {/^https?:\/\//i.test(exam.document_path) ? (
-                                            <a
-                                                href={exam.document_path}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                            >
-                                                View Examination Document
-                                            </a>
-                                        ) : (
-                                            <span>
-                                                Document path: {exam.document_path}
-                                            </span>
-                                        )}
+                                        <a
+                                            href={exam.document_path}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            View Examination Document
+                                        </a>
                                     </div>
                                 )}
 
@@ -235,6 +598,27 @@ function Examinations() {
                                     Uploaded by:{" "}
                                     {exam.uploaded_by?.name || "College"}
                                 </div>
+
+                                {/* Management buttons */}
+                                {canManage && (
+                                    <div className="exam-card-actions">
+
+                                        <button
+                                            className="exam-edit-btn"
+                                            onClick={() => handleEdit(exam)}
+                                        >
+                                            Edit
+                                        </button>
+
+                                        <button
+                                            className="exam-delete-btn"
+                                            onClick={() => handleDelete(exam._id)}
+                                        >
+                                            Delete
+                                        </button>
+
+                                    </div>
+                                )}
 
                             </div>
                         ))}

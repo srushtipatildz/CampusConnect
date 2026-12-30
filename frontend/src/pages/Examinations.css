@@ -199,3 +199,218 @@
         font-size: 24px;
     }
 }
+
+/* =====================================
+   EXAMINATION MANAGEMENT
+===================================== */
+
+/* Header Add Button */
+.examinations-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.exam-add-btn,
+.exam-save-btn {
+    background: var(--btn-primary);
+    color: #FFFCF7;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.exam-add-btn:hover,
+.exam-save-btn:hover {
+    background: var(--btn-secondary);
+}
+
+.exam-save-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Form Container */
+.exam-form-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow);
+}
+
+.exam-form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.exam-form-header h2 {
+    font-size: 21px;
+    color: var(--text-main);
+}
+
+.exam-close-btn {
+    background: var(--bg-highlight);
+    color: var(--text-main);
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 7px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* Form Grid */
+.exam-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.exam-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.exam-form-group label {
+    color: var(--text-main);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.exam-form-group input,
+.exam-form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    font-size: 14px;
+    outline: none;
+}
+
+.exam-form-group input:focus,
+.exam-form-group select:focus {
+    border-color: var(--accent);
+}
+
+.exam-full-width {
+    grid-column: 1 / -1;
+}
+
+/* Form Actions */
+.exam-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.exam-cancel-btn {
+    background: var(--bg-highlight);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Card Actions */
+.exam-card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+}
+
+.exam-edit-btn,
+.exam-delete-btn {
+    flex: 1;
+    padding: 9px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.exam-edit-btn {
+    background: var(--bg-highlight);
+    color: var(--text-main);
+    border: 1px solid var(--accent);
+}
+
+.exam-delete-btn {
+    background: #FBEAEA;
+    color: #A33F3F;
+    border: 1px solid #E8C1C1;
+}
+
+.exam-edit-btn:hover {
+    background: var(--accent);
+}
+
+.exam-delete-btn:hover {
+    background: #F3DADA;
+}
+
+/* Success Message */
+.exam-success-message {
+    background: var(--bg-highlight);
+    color: var(--text-main);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 13px 16px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+/* Updated Theme Colours */
+.exam-type {
+    background: var(--bg-highlight);
+    color: var(--text-main);
+}
+
+.exam-document a {
+    color: var(--btn-secondary);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+
+    .examinations-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .exam-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .exam-full-width {
+        grid-column: auto;
+    }
+
+    .exam-form-container {
+        padding: 18px;
+    }
+
+    .exam-form-actions {
+        flex-direction: column;
+    }
+
+    .exam-form-actions button {
+        width: 100%;
+    }
+}
