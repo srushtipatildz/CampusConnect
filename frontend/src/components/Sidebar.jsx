@@ -1,4 +1,4 @@
-
+// modified 30/10/26
 import { useEffect, useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 
@@ -55,6 +55,19 @@ function Sidebar({ role }) {
 
     }, [role, navigate]);
 
+    // Normalize role to lowercase
+    const normalizedRole = String(currentRole).trim().toLowerCase();
+
+    // Display portal name based on logged-in user's role
+    const portalTitle =
+        normalizedRole === "student"
+            ? "Student Portal"
+            : normalizedRole === "teacher"
+            ? "Teacher Portal"
+            : normalizedRole === "admin"
+            ? "Admin Portal"
+            : "Campus Portal";
+
     // Common navigation items
     const commonItems = [
         {
@@ -88,7 +101,7 @@ function Sidebar({ role }) {
             icon: Bell
         }
     ];
-    const normalizedRole = String(currentRole).trim().toLowerCase();
+
     // Role-specific navigation
     let navigationItems = [...commonItems];
 
@@ -137,7 +150,7 @@ function Sidebar({ role }) {
 
                 <div className="sidebar-brand-text">
                     <h2>CampusConnect</h2>
-                    <p>{currentRole || "Campus"} Portal</p>
+                    <p>{portalTitle}</p>
                 </div>
 
             </div>
