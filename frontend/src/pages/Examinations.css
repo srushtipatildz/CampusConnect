@@ -414,3 +414,15 @@
         width: 100%;
     }
 }
+/*modified 30/12/26*/
+/* Logged-in user details */
+.logged-in-user {
+    margin-top: 10px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.logged-in-user strong {
+    color: var(--text-main);
+    font-weight: 600;
+}
