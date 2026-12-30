@@ -1,9 +1,10 @@
-
+/*modified 30/12/26*/
 import { useEffect, useState } from "react";
 import API from "../api/axios";
 import Sidebar from "../components/Sidebar";
 import "./Examinations.css";
 
+// Initial examination form values
 const initialForm = {
     exam_name: "",
     exam_type: "Assessment 1",
@@ -24,7 +25,11 @@ function Examinations() {
     const [search, setSearch] = useState("");
     const [selectedType, setSelectedType] = useState("All");
 
-    const [role, setRole] = useState("");
+    // Logged-in user details
+    const [user, setUser] = useState(null);
+
+    const role = user?.role || "";
+
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [message, setMessage] = useState("");
@@ -36,23 +41,55 @@ function Examinations() {
 
     // Check logged-in user
     useEffect(() => {
+
         const fetchUser = async () => {
             try {
                 const response = await API.get("/auth/profile");
-                setRole(response.data.user.role);
+
+                setUser(response.data.user);
+
             } catch (err) {
                 console.error("Unable to fetch user:", err);
+
+                setError(
+                    err.response?.data?.message ||
+                    "Unable to fetch user profile."
+                );
             }
         };
 
         fetchUser();
+
     }, []);
 
-    // Check whether user can manage examinations
+    // Check whether user can add examinations
     const canManage = role === "Teacher" || role === "Admin";
+
+    // Check whether user can edit or delete a particular examination
+    const canManageExam = (exam) => {
+
+        // Admin can manage all examinations
+        if (role === "Admin") {
+            return true;
+        }
+
+        // Faculty can manage only their own examinations
+        if (role === "Teacher") {
+            const uploaderId =
+                typeof exam.uploaded_by === "object"
+                    ? exam.uploaded_by?._id
+                    : exam.uploaded_by;
+
+            return String(uploaderId) === String(user?._id);
+        }
+
+        // Students cannot manage examinations
+        return false;
+    };
 
     // Fetch examinations
     const fetchExaminations = async () => {
+
         try {
             setLoading(true);
             setError("");
@@ -68,6 +105,7 @@ function Examinations() {
                 err.response?.data?.message ||
                 "Unable to load examinations. Please try again."
             );
+
         } finally {
             setLoading(false);
         }
@@ -79,6 +117,7 @@ function Examinations() {
 
     // Handle form input changes
     const handleChange = (e) => {
+
         const { name, value } = e.target;
 
         setFormData((previous) => ({
@@ -89,6 +128,7 @@ function Examinations() {
 
     // Open add examination form
     const handleAdd = () => {
+
         setEditingId(null);
         setFormData(initialForm);
         setMessage("");
@@ -98,6 +138,12 @@ function Examinations() {
 
     // Open edit examination form
     const handleEdit = (exam) => {
+
+        if (!canManageExam(exam)) {
+            setError("You can only edit your own examinations.");
+            return;
+        }
+
         setEditingId(exam._id);
 
         setFormData({
@@ -123,6 +169,7 @@ function Examinations() {
 
     // Submit examination form
     const handleSubmit = async (e) => {
+
         e.preventDefault();
 
         try {
@@ -136,10 +183,15 @@ function Examinations() {
             };
 
             if (editingId) {
+
                 await API.put(`/examinations/${editingId}`, payload);
+
                 setMessage("Examination updated successfully!");
+
             } else {
+
                 await API.post("/examinations", payload);
+
                 setMessage("Examination added successfully!");
             }
 
@@ -156,13 +208,19 @@ function Examinations() {
                 err.response?.data?.message ||
                 "Unable to save examination."
             );
+
         } finally {
             setSaving(false);
         }
     };
 
     // Delete examination
-    const handleDelete = async (id) => {
+    const handleDelete = async (exam) => {
+
+        if (!canManageExam(exam)) {
+            setError("You can only delete your own examinations.");
+            return;
+        }
 
         const confirmDelete = window.confirm(
             "Are you sure you want to delete this examination?"
@@ -174,7 +232,7 @@ function Examinations() {
             setError("");
             setMessage("");
 
-            await API.delete(`/examinations/${id}`);
+            await API.delete(`/examinations/${exam._id}`);
 
             setMessage("Examination deleted successfully!");
 
@@ -192,6 +250,7 @@ function Examinations() {
 
     // Close form
     const handleCancel = () => {
+
         setShowForm(false);
         setEditingId(null);
         setFormData(initialForm);
@@ -207,7 +266,7 @@ function Examinations() {
         "End Sem Practical"
     ];
 
-    // Search and filter
+    // Search and filter examinations
     const filteredExaminations = examinations.filter((exam) => {
 
         const searchText = search.toLowerCase();
@@ -225,6 +284,7 @@ function Examinations() {
 
     // Format examination date
     const formatDate = (date) => {
+
         if (!date) return "Date not available";
 
         const parsedDate = new Date(date);
@@ -241,6 +301,7 @@ function Examinations() {
     };
 
     return (
+
         <div className="examinations-layout">
 
             <Sidebar />
@@ -249,13 +310,24 @@ function Examinations() {
 
                 {/* Header */}
                 <div className="examinations-header">
+
                     <div>
                         <h1>Examinations</h1>
+
                         <p>
                             View your examination schedule and important details.
                         </p>
+
+                        {/* Logged-in user details */}
+                        {user && (
+                            <div className="logged-in-user">
+                                Logged in as: <strong>{user.name}</strong>
+                                {" "}({user.role})
+                            </div>
+                        )}
                     </div>
 
+                    {/* Add button for Faculty and Admin */}
                     {canManage && (
                         <button
                             className="exam-add-btn"
@@ -264,15 +336,17 @@ function Examinations() {
                             + Add Examination
                         </button>
                     )}
+
                 </div>
 
-                {/* Messages */}
+                {/* Success Message */}
                 {message && (
                     <div className="exam-success-message">
                         {message}
                     </div>
                 )}
 
+                {/* Error Message */}
                 {error && (
                     <div className="examinations-message error-message">
                         {error}
@@ -281,9 +355,11 @@ function Examinations() {
 
                 {/* Add/Edit Examination Form */}
                 {showForm && canManage && (
+
                     <div className="exam-form-container">
 
                         <div className="exam-form-header">
+
                             <h2>
                                 {editingId
                                     ? "Edit Examination"
@@ -297,6 +373,7 @@ function Examinations() {
                             >
                                 ×
                             </button>
+
                         </div>
 
                         <form
@@ -308,6 +385,7 @@ function Examinations() {
 
                                 <div className="exam-form-group">
                                     <label>Examination Name</label>
+
                                     <input
                                         name="exam_name"
                                         value={formData.exam_name}
@@ -319,6 +397,7 @@ function Examinations() {
 
                                 <div className="exam-form-group">
                                     <label>Examination Type</label>
+
                                     <select
                                         name="exam_type"
                                         value={formData.exam_type}
@@ -337,6 +416,7 @@ function Examinations() {
 
                                 <div className="exam-form-group">
                                     <label>Course</label>
+
                                     <input
                                         name="course"
                                         value={formData.course}
@@ -347,6 +427,7 @@ function Examinations() {
 
                                 <div className="exam-form-group">
                                     <label>MCA Year</label>
+
                                     <select
                                         name="mca_year"
                                         value={formData.mca_year}
@@ -360,6 +441,7 @@ function Examinations() {
 
                                 <div className="exam-form-group">
                                     <label>Academic Year</label>
+
                                     <input
                                         name="academic_year"
                                         value={formData.academic_year}
@@ -371,6 +453,7 @@ function Examinations() {
 
                                 <div className="exam-form-group">
                                     <label>Semester</label>
+
                                     <select
                                         name="semester"
                                         value={formData.semester}
@@ -387,6 +470,7 @@ function Examinations() {
 
                                 <div className="exam-form-group">
                                     <label>Subject</label>
+
                                     <input
                                         name="subject"
                                         value={formData.subject}
@@ -398,6 +482,7 @@ function Examinations() {
 
                                 <div className="exam-form-group">
                                     <label>Examination Date</label>
+
                                     <input
                                         type="date"
                                         name="exam_date"
@@ -409,6 +494,7 @@ function Examinations() {
 
                                 <div className="exam-form-group">
                                     <label>Start Time</label>
+
                                     <input
                                         type="time"
                                         name="start_time"
@@ -420,6 +506,7 @@ function Examinations() {
 
                                 <div className="exam-form-group">
                                     <label>End Time</label>
+
                                     <input
                                         type="time"
                                         name="end_time"
@@ -430,7 +517,10 @@ function Examinations() {
                                 </div>
 
                                 <div className="exam-form-group exam-full-width">
-                                    <label>Examination Document URL (Optional)</label>
+                                    <label>
+                                        Examination Document URL (Optional)
+                                    </label>
+
                                     <input
                                         type="url"
                                         name="document_path"
@@ -467,6 +557,7 @@ function Examinations() {
                             </div>
 
                         </form>
+
                     </div>
                 )}
 
@@ -500,29 +591,39 @@ function Examinations() {
                     </div>
                 )}
 
-                {/* Empty state */}
+                {/* Empty State */}
                 {!loading && !error && examinations.length === 0 && (
                     <div className="examinations-empty">
+
                         <h3>No examinations available</h3>
+
                         <p>
                             Examination schedules will appear here when
                             they are published by your college.
                         </p>
+
                     </div>
                 )}
 
-                {/* No search results */}
+                {/* No Search Results */}
                 {!loading && !error &&
                     examinations.length > 0 &&
                     filteredExaminations.length === 0 && (
+
                         <div className="examinations-empty">
+
                             <h3>No matching examinations found</h3>
-                            <p>Try changing your search or filter.</p>
+
+                            <p>
+                                Try changing your search or filter.
+                            </p>
+
                         </div>
                     )}
 
                 {/* Examination Cards */}
                 {!loading && !error && (
+
                     <div className="examinations-grid">
 
                         {filteredExaminations.map(exam => (
@@ -533,6 +634,7 @@ function Examinations() {
                             >
 
                                 <div className="exam-card-top">
+
                                     <span className="exam-type">
                                         {exam.exam_type}
                                     </span>
@@ -540,6 +642,7 @@ function Examinations() {
                                     <span className="exam-semester">
                                         Semester {exam.semester}
                                     </span>
+
                                 </div>
 
                                 <h3>{exam.exam_name}</h3>
@@ -567,7 +670,9 @@ function Examinations() {
 
                                     <div className="exam-detail-row">
                                         <span>Date</span>
-                                        <strong>{formatDate(exam.exam_date)}</strong>
+                                        <strong>
+                                            {formatDate(exam.exam_date)}
+                                        </strong>
                                     </div>
 
                                     <div className="exam-detail-row">
@@ -582,8 +687,11 @@ function Examinations() {
 
                                 </div>
 
+                                {/* Examination Document */}
                                 {exam.document_path && (
+
                                     <div className="exam-document">
+
                                         <a
                                             href={exam.document_path}
                                             target="_blank"
@@ -591,16 +699,19 @@ function Examinations() {
                                         >
                                             View Examination Document
                                         </a>
+
                                     </div>
                                 )}
 
+                                {/* Uploaded By */}
                                 <div className="exam-uploader">
                                     Uploaded by:{" "}
                                     {exam.uploaded_by?.name || "College"}
                                 </div>
 
-                                {/* Management buttons */}
-                                {canManage && (
+                                {/* Edit and Delete Buttons */}
+                                {canManageExam(exam) && (
+
                                     <div className="exam-card-actions">
 
                                         <button
@@ -612,7 +723,7 @@ function Examinations() {
 
                                         <button
                                             className="exam-delete-btn"
-                                            onClick={() => handleDelete(exam._id)}
+                                            onClick={() => handleDelete(exam)}
                                         >
                                             Delete
                                         </button>
@@ -627,6 +738,7 @@ function Examinations() {
                 )}
 
             </main>
+
         </div>
     );
 }

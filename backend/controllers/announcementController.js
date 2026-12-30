@@ -1,3 +1,4 @@
+// modified 30/12/26
 import Announcement from "../models/Announcement.js";
 
 // Create Announcement
@@ -10,6 +11,7 @@ export const createAnnouncement = async (req, res) => {
             target_academic_year
         } = req.body;
 
+        // Check required fields
         if (!title || !description || !category || !target_academic_year) {
             return res.status(400).json({
                 message: "Please provide all required fields"
@@ -24,7 +26,7 @@ export const createAnnouncement = async (req, res) => {
             posted_by: req.user.userId
         });
 
-        console.log("✅ Announcement Created:", title);
+        console.log("Announcement Created:", title);
 
         return res.status(201).json({
             message: "Announcement created successfully",
@@ -85,6 +87,60 @@ export const getAnnouncementById = async (req, res) => {
 };
 
 
+// Update Announcement
+export const updateAnnouncement = async (req, res) => {
+    try {
+        const {
+            title,
+            description,
+            category,
+            target_academic_year
+        } = req.body;
+
+        // Find announcement
+        const announcement = await Announcement.findById(req.params.id);
+
+        if (!announcement) {
+            return res.status(404).json({
+                message: "Announcement not found"
+            });
+        }
+
+        // Update only the allowed fields
+        if (title !== undefined) {
+            announcement.title = title;
+        }
+
+        if (description !== undefined) {
+            announcement.description = description;
+        }
+
+        if (category !== undefined) {
+            announcement.category = category;
+        }
+
+        if (target_academic_year !== undefined) {
+            announcement.target_academic_year = target_academic_year;
+        }
+
+        // Save updated announcement
+        await announcement.save();
+
+        console.log("Announcement Updated:", announcement.title);
+
+        return res.status(200).json({
+            message: "Announcement updated successfully",
+            announcement
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            message: error.message
+        });
+    }
+};
+
+
 // Delete Announcement
 export const deleteAnnouncement = async (req, res) => {
     try {
@@ -96,18 +152,10 @@ export const deleteAnnouncement = async (req, res) => {
             });
         }
 
-        if (
-            announcement.posted_by.toString() !== req.user.userId &&
-            req.user.role !== "Admin"
-        ) {
-            return res.status(403).json({
-                message: "You are not allowed to delete this announcement"
-            });
-        }
-
+        // Delete announcement
         await Announcement.findByIdAndDelete(req.params.id);
 
-        console.log("🗑️ Announcement Deleted:", announcement.title);
+        console.log("Announcement Deleted:", announcement.title);
 
         return res.status(200).json({
             message: "Announcement deleted successfully"
