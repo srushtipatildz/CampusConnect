@@ -130,6 +130,19 @@ export const updateExamination = async (req, res) => {
             });
         }
 
+        // Check ownership
+        /*modified 30/12/26*/
+        if (
+             examination.uploaded_by.toString() !== req.user.userId &&
+             req.user.role !== "Admin"
+            )
+            {
+                return res.status(403).json({
+                    message: "You can only manage your own examinations."
+                });
+            }
+
+
         examination.exam_name = exam_name;
         examination.exam_type = exam_type;
         examination.course = course;
@@ -164,6 +177,16 @@ export const deleteExamination = async (req, res) => {
         if (!examination) {
             return res.status(404).json({
                 message: "Examination not found"
+            });
+        }
+// Check ownership
+/*modified 30/12/26*/
+        if (
+            examination.uploaded_by.toString() !== req.user.userId &&
+            req.user.role !== "Admin"
+        ) {
+            return res.status(403).json({
+                message: "You can only manage your own examinations."
             });
         }
 
