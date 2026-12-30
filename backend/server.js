@@ -6,8 +6,6 @@ import connectDB from "./config/db.js";
 dotenv.config();
 
 const app = express();
-
-
 //All Import Statements:
 import authRoutes from "./routes/authRoutes.js";
 import resourceRoutes from "./routes/resourceRoutes.js";
