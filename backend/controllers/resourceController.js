@@ -1,34 +1,24 @@
-
 import Resource from "../models/Resource.js";
 
-// Upload Resource
+// UPLOAD RESOURCE
 export const uploadResource = async (req, res) => {
     try {
-        const {
-            title,
-            description,
-            category,
-            subject
-        } = req.body;
+        const { title, description, category, subject } = req.body;
 
-        // Check required fields
         if (!title || !category) {
             return res.status(400).json({
                 message: "Please provide title and category"
             });
         }
 
-        // Check whether a file was selected
         if (!req.file) {
             return res.status(400).json({
                 message: "Please select a PDF file"
             });
         }
 
-        // Get the uploaded file path
         const fileUrl = req.file.path.replace(/\\/g, "/");
 
-        // Save resource details in database
         const resource = await Resource.create({
             title,
             description,
@@ -51,11 +41,10 @@ export const uploadResource = async (req, res) => {
 };
 
 
-// Get All Resources with Filters
+// GET ALL RESOURCES
 export const getAllResources = async (req, res) => {
     try {
         const { category, subject } = req.query;
-
         const filter = {};
 
         if (category) {
@@ -87,7 +76,7 @@ export const getAllResources = async (req, res) => {
 };
 
 
-// Get Resource By ID
+// GET RESOURCE BY ID
 export const getResourceById = async (req, res) => {
     try {
         const resource = await Resource.findById(req.params.id)
@@ -112,43 +101,7 @@ export const getResourceById = async (req, res) => {
 };
 
 
-// Delete Resource
-export const deleteResource = async (req, res) => {
-    try {
-        const resource = await Resource.findById(req.params.id);
-
-        if (!resource) {
-            return res.status(404).json({
-                message: "Resource not found"
-            });
-        }
-
-        // Only uploader or Admin can delete
-        if (
-            resource.uploadedBy.toString() !== req.user.userId &&
-            req.user.role !== "Admin"
-        ) {
-            return res.status(403).json({
-                message: "You are not allowed to delete this resource"
-            });
-        }
-
-        await Resource.findByIdAndDelete(req.params.id);
-
-        console.log("🗑️ Resource Deleted:", resource.title);
-
-        return res.status(200).json({
-            message: "Resource deleted successfully"
-        });
-
-    } catch (error) {
-        return res.status(500).json({
-            message: error.message
-        });
-    }
-};
-
-// Update Resource
+// UPDATE RESOURCE DETAILS AND PDF
 export const updateResource = async (req, res) => {
     try {
         const { title, description, category, subject } = req.body;
@@ -161,26 +114,65 @@ export const updateResource = async (req, res) => {
             });
         }
 
-        // Only uploader or Admin can update
-        if (
-            resource.uploadedBy.toString() !== req.user.userId &&
-            req.user.role !== "Admin"
-        ) {
-            return res.status(403).json({
-                message: "You are not allowed to update this resource"
-            });
+        if (title !== undefined) {
+            if (!title.trim()) {
+                return res.status(400).json({
+                    message: "Resource title cannot be empty"
+                });
+            }
+
+            resource.title = title;
         }
 
-        resource.title = title || resource.title;
-        resource.description = description ?? resource.description;
-        resource.category = category || resource.category;
-        resource.subject = subject ?? resource.subject;
+        if (description !== undefined) {
+            resource.description = description;
+        }
+
+        if (category !== undefined) {
+            resource.category = category;
+        }
+
+        if (subject !== undefined) {
+            resource.subject = subject;
+        }
+
+        // Replace PDF only if a new file is uploaded
+        if (req.file) {
+            resource.fileUrl = req.file.path.replace(/\\/g, "/");
+        }
 
         await resource.save();
 
         return res.status(200).json({
-            message: "Resource updated successfully",
+            message: req.file
+                ? "Resource details and PDF updated successfully"
+                : "Resource details updated successfully",
             resource
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            message: error.message
+        });
+    }
+};
+
+
+// DELETE RESOURCE
+export const deleteResource = async (req, res) => {
+    try {
+        const resource = await Resource.findById(req.params.id);
+
+        if (!resource) {
+            return res.status(404).json({
+                message: "Resource not found"
+            });
+        }
+
+        await Resource.findByIdAndDelete(req.params.id);
+
+        return res.status(200).json({
+            message: "Resource deleted successfully"
         });
 
     } catch (error) {

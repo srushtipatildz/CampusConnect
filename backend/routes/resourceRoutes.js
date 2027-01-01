@@ -14,7 +14,7 @@ import upload from "../middleware/uploadMiddleware.js";
 
 const router = express.Router();
 
-// Upload Resource - Teacher and Admin only
+// UPLOAD RESOURCE - Teacher and Admin
 router.post(
     "/",
     protect,
@@ -23,16 +23,35 @@ router.post(
     uploadResource
 );
 
-// View Resources
-router.get("/", protect, getAllResources);
+// VIEW ALL RESOURCES - All logged-in users
+router.get(
+    "/",
+    protect,
+    getAllResources
+);
 
-// View Single Resource
-router.get("/:id", protect, getResourceById);
+// VIEW SINGLE RESOURCE - All logged-in users
+router.get(
+    "/:id",
+    protect,
+    getResourceById
+);
 
-// Delete Resource
-router.delete("/:id", protect, deleteResource);
+// EDIT RESOURCE DETAILS AND PDF - Teacher and Admin
+router.put(
+    "/:id",
+    protect,
+    authorizeRoles("Teacher", "Admin"),
+    upload.single("file"),
+    updateResource
+);
 
-// Update Resource
-router.put("/:id", protect, updateResource);
+// DELETE RESOURCE - Teacher and Admin
+router.delete(
+    "/:id",
+    protect,
+    authorizeRoles("Teacher", "Admin"),
+    deleteResource
+);
 
 export default router;
