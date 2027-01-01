@@ -7,7 +7,8 @@ import jwt from "jsonwebtoken";
 // REGISTER USER
 export const registerUser = async (req, res) => {
     try {
-        console.log("Request Body:", req.body);
+        console.log("Request Body:", req.body); 
+        // remove this, this is in both registration and login, It can expose passwords in your server logs
         const { name, email, password, department, batch, division } = req.body;
 
         // Check required fields
