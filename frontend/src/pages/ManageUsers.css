@@ -1,0 +1,296 @@
+
+.manage-users-layout {
+    display: flex;
+    min-height: 100vh;
+    background: var(--bg-main);
+}
+
+.manage-users-main {
+    flex: 1;
+    min-width: 0;
+    padding: 35px;
+    color: var(--text-main);
+}
+
+.manage-users-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.manage-users-subtitle {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.manage-users-header h1 {
+    font-size: 30px;
+    margin: 0 0 8px;
+    color: var(--text-main);
+}
+
+.manage-users-description {
+    color: var(--text-secondary);
+    margin: 0;
+    font-size: 14px;
+}
+
+.manage-refresh-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    background: var(--btn-primary);
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.manage-refresh-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.manage-users-summary {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    width: fit-content;
+    min-width: 240px;
+    margin-bottom: 25px;
+}
+
+.manage-summary-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: var(--bg-highlight);
+    color: var(--btn-primary);
+}
+
+.manage-users-summary h2 {
+    margin: 0;
+    font-size: 25px;
+    color: var(--text-main);
+}
+
+.manage-users-summary p {
+    margin: 5px 0 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.manage-users-toolbar {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.manage-search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    max-width: 500px;
+    padding: 0 15px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--text-secondary);
+}
+
+.manage-search-box input {
+    width: 100%;
+    padding: 13px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text-main);
+    font-size: 14px;
+}
+
+.manage-search-box input::placeholder {
+    color: var(--text-secondary);
+}
+
+.manage-role-filter {
+    min-width: 155px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg-card);
+    color: var(--text-main);
+    outline: none;
+}
+
+.manage-users-table-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.manage-table-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.manage-table-heading h2 {
+    margin: 0;
+    font-size: 18px;
+    color: var(--text-main);
+}
+
+.manage-table-heading span {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.manage-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.manage-users-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.manage-users-table th {
+    padding: 15px;
+    background: var(--bg-highlight);
+    color: var(--text-main);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.manage-users-table td {
+    padding: 15px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.manage-users-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.manage-user-name {
+    color: var(--text-main) !important;
+    font-weight: 600;
+}
+
+.manage-role-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.student-badge {
+    background: var(--bg-highlight);
+    color: var(--btn-primary);
+}
+
+.teacher-badge {
+    background: #EADFD5;
+    color: #684B3D;
+}
+
+.manage-delete-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 11px;
+    border: 1px solid #D9B8AE;
+    border-radius: 7px;
+    background: transparent;
+    color: #A33E32;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.manage-delete-btn:hover {
+    background: #F8E9E6;
+}
+
+.manage-delete-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.manage-empty {
+    padding: 45px 20px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.manage-error,
+.manage-success {
+    padding: 13px 16px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.manage-error {
+    background: #F8E9E6;
+    color: #A33E32;
+}
+
+.manage-success {
+    background: #E8F1E7;
+    color: #426B42;
+}
+
+@media (max-width: 768px) {
+    .manage-users-main {
+        padding: 20px 15px;
+    }
+
+    .manage-users-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .manage-users-toolbar {
+        flex-direction: column;
+    }
+
+    .manage-search-box {
+        max-width: none;
+    }
+
+    .manage-role-filter {
+        width: 100%;
+    }
+
+    .manage-users-summary {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

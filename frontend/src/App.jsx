@@ -9,6 +9,7 @@ import Announcements from "./pages/Announcements";
 import Examinations from "./pages/Examinations";
 import Events from "./pages/Events";
 import Scholarships from "./pages/Scholarships";
+import ManageUsers from "./pages/ManageUsers";
 
 import { ThemeProvider } from "./context/ThemeContext";
 import ThemeToggle from "./components/ThemeToggle";
@@ -31,8 +32,13 @@ function App() {
                     <Route path="/events" element={<Events />} />
                     <Route path="/scholarships" element={<Scholarships />} />
 
-                </Routes>
+                    {/* Admin Manage Users */}
+                    <Route
+                        path="/manage-users"
+                        element={<ManageUsers />}
+                    />
 
+                </Routes>
             </BrowserRouter>
         </ThemeProvider>
     );
