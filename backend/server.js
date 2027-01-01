@@ -16,6 +16,7 @@ import eventRoutes from "./routes/eventRoutes.js";
 import notificationRoutes from "./routes/notificationRoutes.js";
 import placementRoutes from "./routes/placementRoutes.js";
 import scholarshipRoutes from "./routes/scholarshipRoutes.js";
+import userRoutes from "./routes/userRoutes.js";
 
 
 // Middleware
@@ -45,6 +46,7 @@ app.use("/api/events", eventRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/placements", placementRoutes);
 app.use("/api/scholarships", scholarshipRoutes);
+app.use("/api/users", userRoutes);
 
 
 
